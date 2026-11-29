@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "protocol-lab.evidence-report.v1",
+  "runId": "run-diagnostic-unsupported-001",
+  "generatedAt": "2026-06-14T12:30:00Z",
+  "identity": {
+    "runId": "run-diagnostic-unsupported-001",
+    "timestamp": "2026-06-14T12:30:00Z",
+    "suiteId": "diagnostic-unsupported-fixture",
+    "suiteTitle": "Diagnostic unsupported-state fixture",
+    "processorCount": 0,
+    "evidenceTier": "diagnostic",
+    "warnings": [
+      "Synthetic contract fixture; not benchmark evidence."
+    ]
+  },
+  "matrixSummary": {
+    "totalCells": 1,
+    "supportedCells": 0,
+    "unsupportedCells": 1,
+    "missingCapability": 1,
+    "missingLoadGenerator": 0,
+    "incompatibleTrafficShape": 0,
+    "incompatibleLoadProfile": 0,
+    "experimentalDisabled": 0,
+    "placeholderNotRunnable": 0,
+    "otherUnsupported": 0,
+    "unsupportedCellDetails": [
+      "cell-diagnostic-unsupported: required capability is unavailable"
+    ]
+  },
+  "validationSummary": {
+    "passed": 0,
+    "failed": 0,
+    "unsupported": 1,
+    "notApplicable": 0,
+    "inconclusive": 0,
+    "infrastructureFailure": 0,
+    "proofArtifacts": [
+      {
+        "cellKey": "cell-diagnostic-unsupported",
+        "status": "unsupported",
+        "artifacts": []
+      }
+    ]
+  },
+  "benchmarkAcceptance": {
+    "acceptedBenchmarks": 0,
+    "rejectedBenchmarks": 0,
+    "notRunValidationFailed": 0,
+    "notRunUnsupported": 1,
+    "notRunLoadGeneratorFailed": 0,
+    "notRunParserFailed": 0,
+    "acceptedDetails": [],
+    "rejectedDetails": [],
+    "notRunDetails": [
+      {
+        "implementationId": "fixture-unsupported-implementation",
+        "scenarioId": "fixture.diagnostic.unsupported",
+        "protocol": "fixture",
+        "connections": 1,
+        "streamsPerConnection": 1,
+        "repetition": 0,
+        "benchmarkStatus": "not-run",
+        "reason": "Required capability is unsupported.",
+        "evidenceTier": "diagnostic"
+      }
+    ]
+  },
+  "cells": [
+    {
+      "cellKey": "cell-diagnostic-unsupported",
+      "implementationId": "fixture-unsupported-implementation",
+      "implementationName": "Fixture unsupported implementation",
+      "scenarioId": "fixture.diagnostic.unsupported",
+      "scenarioName": "Fixture diagnostic unsupported scenario",
+      "family": "fixture",
+      "protocol": "fixture",
+      "role": "server",
+      "executionProfile": "diagnostic",
+      "durationSeconds": 0,
+      "warmupSeconds": 0,
+      "repetition": 0,
+      "connections": 1,
+      "streamsPerConnection": 1,
+      "networkProfile": "isolated",
+      "validation": {
+        "status": "unsupported",
+        "summary": "Required capability is unavailable.",
+        "observations": [],
+        "proofArtifacts": [],
+        "warnings": [
+          "Unsupported is retained as an explicit outcome."
+        ],
+        "errors": []
+      },
+      "benchmark": {
+        "status": "not-run",
+        "parsedMetricsAvailable": false,
+        "evidenceReasons": [
+          "Benchmark did not run because validation was unsupported."
+        ],
+        "comparabilityWarnings": []
+      },
+      "measurements": [],
+      "artifacts": [],
+      "warnings": [
+        "Diagnostic fixture only; no benchmark claim."
+      ],
+      "errors": []
+    }
+  ],
+  "comparisonGroups": [],
+  "warnings": [
+    {
+      "category": "evidence",
+      "context": "run",
+      "message": "Diagnostic unsupported fixture; no publishable benchmark evidence."
+    }
+  ],
+  "artifactIndex": [
+    {
+      "cellKey": "cell-diagnostic-unsupported",
+      "cellDirectory": "artifacts/cell-diagnostic-unsupported",
+      "files": []
+    }
+  ]
+}

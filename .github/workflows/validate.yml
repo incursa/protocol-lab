@@ -86,6 +86,12 @@ jobs:
           prepare_v2_schema = load_json(root / "schemas" / "test-executor" / "v2" / "prepare-request.schema.json")
           test_executor_common_schema = load_json(root / "schemas" / "test-executor" / "v1" / "common.schema.json")
           validation_check_outcomes_schema = load_json(root / "schemas" / "validation" / "v1" / "check-outcomes.schema.json")
+          adapter_manifest_schema = load_json(root / "schemas" / "adapter" / "v1" / "manifest.schema.json")
+          adapter_common_schema = load_json(root / "schemas" / "adapter" / "v1" / "common.schema.json")
+          adapter_manifest_schema.setdefault(
+              "$id", "https://schemas.incursa.com/protocol-lab/adapter/v1/manifest.schema.json"
+          )
+          evidence_report_schema = load_json(root / "schemas" / "public-report" / "v1" / "evidence-report-v1.schema.json")
           grpc_service_schemas = {
               "protocol-lab.grpc-service.v1": load_json(root / "schemas" / "grpc" / "v1" / "service-contract.schema.json"),
               "protocol-lab.grpc-service.v2": load_json(root / "schemas" / "grpc" / "v2" / "service-contract.schema.json"),
@@ -126,6 +132,12 @@ jobs:
           )
           prepare_v2_validator = Draft202012Validator(prepare_v2_schema, registry=prepare_registry)
           validation_check_outcomes_validator = Draft202012Validator(validation_check_outcomes_schema)
+          adapter_registry = schema_registry.with_resource(
+              "https://schemas.incursa.com/protocol-lab/adapter/v1/common.schema.json",
+              Resource.from_contents(adapter_common_schema),
+          )
+          adapter_manifest_validator = Draft202012Validator(adapter_manifest_schema, registry=adapter_registry)
+          evidence_report_validator = Draft202012Validator(evidence_report_schema)
           grpc_service_validators = {
               version: Draft202012Validator(schema)
               for version, schema in grpc_service_schemas.items()
@@ -268,6 +280,52 @@ jobs:
                   continue
               if validation_check_outcomes_validator.is_valid(data):
                   errors.append(f"{rel(path)}: invalid validation check outcomes fixture unexpectedly passes schema validation")
+
+          valid_adapter_manifest_path = (
+              root / "fixtures" / "public-contracts" / "adapter" / "valid" / "adapter-manifest-with-telemetry.json"
+          )
+          valid_adapter_manifest = json_docs.get(valid_adapter_manifest_path)
+          if valid_adapter_manifest is None:
+              errors.append(f"{rel(valid_adapter_manifest_path)}: adapter manifest fixture is missing or invalid JSON")
+          else:
+              for error in adapter_manifest_validator.iter_errors(valid_adapter_manifest):
+                  errors.append(
+                      f"{rel(valid_adapter_manifest_path)}: adapter manifest schema at {error.json_path}: {error.message}"
+                  )
+
+          invalid_adapter_manifest_path = (
+              root / "fixtures" / "public-contracts" / "adapter" / "invalid" / "adapter-manifest-missing-identity.json"
+          )
+          invalid_adapter_manifest = json_docs.get(invalid_adapter_manifest_path)
+          if invalid_adapter_manifest is None:
+              errors.append(f"{rel(invalid_adapter_manifest_path)}: adapter manifest fixture is missing or invalid JSON")
+          elif adapter_manifest_validator.is_valid(invalid_adapter_manifest):
+              errors.append(
+                  f"{rel(invalid_adapter_manifest_path)}: invalid adapter manifest fixture unexpectedly passes schema validation"
+              )
+
+          valid_evidence_report_path = (
+              root / "fixtures" / "public-contracts" / "public-reports" / "valid" / "minimal-evidence-report.json"
+          )
+          valid_evidence_report = json_docs.get(valid_evidence_report_path)
+          if valid_evidence_report is None:
+              errors.append(f"{rel(valid_evidence_report_path)}: evidence report fixture is missing or invalid JSON")
+          else:
+              for error in evidence_report_validator.iter_errors(valid_evidence_report):
+                  errors.append(
+                      f"{rel(valid_evidence_report_path)}: evidence report schema at {error.json_path}: {error.message}"
+                  )
+
+          invalid_evidence_report_path = (
+              root / "fixtures" / "public-contracts" / "public-reports" / "invalid" / "evidence-report-missing-schema-version.json"
+          )
+          invalid_evidence_report = json_docs.get(invalid_evidence_report_path)
+          if invalid_evidence_report is None:
+              errors.append(f"{rel(invalid_evidence_report_path)}: evidence report fixture is missing or invalid JSON")
+          elif evidence_report_validator.is_valid(invalid_evidence_report):
+              errors.append(
+                  f"{rel(invalid_evidence_report_path)}: invalid evidence report fixture unexpectedly passes schema validation"
+              )
 
           grpc_service_valid_roots = {
               "protocol-lab.grpc-service.v1": root / "fixtures" / "public-contracts" / "grpc" / "valid",

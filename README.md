@@ -204,7 +204,7 @@ authoritative validation definition for this repository.
 
 For local review, keep at least the same checks green:
 
-```powershell
+```shell
 git diff --check
 ```
 

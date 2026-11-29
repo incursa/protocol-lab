@@ -304,17 +304,19 @@ jobs:
                   f"{rel(invalid_adapter_manifest_path)}: invalid adapter manifest fixture unexpectedly passes schema validation"
               )
 
-          valid_evidence_report_path = (
-              root / "fixtures" / "public-contracts" / "public-reports" / "valid" / "minimal-evidence-report.json"
-          )
-          valid_evidence_report = json_docs.get(valid_evidence_report_path)
-          if valid_evidence_report is None:
-              errors.append(f"{rel(valid_evidence_report_path)}: evidence report fixture is missing or invalid JSON")
-          else:
-              for error in evidence_report_validator.iter_errors(valid_evidence_report):
-                  errors.append(
-                      f"{rel(valid_evidence_report_path)}: evidence report schema at {error.json_path}: {error.message}"
-                  )
+          valid_evidence_report_paths = [
+              root / "fixtures" / "public-contracts" / "public-reports" / "valid" / "minimal-evidence-report.json",
+              root / "fixtures" / "public-contracts" / "public-reports" / "valid" / "diagnostic-unsupported-evidence-report.json",
+          ]
+          for valid_evidence_report_path in valid_evidence_report_paths:
+              valid_evidence_report = json_docs.get(valid_evidence_report_path)
+              if valid_evidence_report is None:
+                  errors.append(f"{rel(valid_evidence_report_path)}: evidence report fixture is missing or invalid JSON")
+              else:
+                  for error in evidence_report_validator.iter_errors(valid_evidence_report):
+                      errors.append(
+                          f"{rel(valid_evidence_report_path)}: evidence report schema at {error.json_path}: {error.message}"
+                      )
 
           invalid_evidence_report_path = (
               root / "fixtures" / "public-contracts" / "public-reports" / "invalid" / "evidence-report-missing-schema-version.json"

@@ -152,6 +152,7 @@ directly.
 
 - [`contracts/coverage-matrix.md`](contracts/coverage-matrix.md)
 - [`protocol-lab/roadmap.md`](protocol-lab/roadmap.md)
+- [`protocol-lab/cross-repository-compatibility-baseline.md`](protocol-lab/cross-repository-compatibility-baseline.md) - dated, non-normative compatibility evidence for pinned public, internal, component, and site revisions
 - [`protocol-lab/webtransport-masque-component-surface-audit.md`](protocol-lab/webtransport-masque-component-surface-audit.md) - dated, non-normative audit of public WebTransport and MASQUE contracts against current component surfaces
 - [`overview.md`](overview.md)
 

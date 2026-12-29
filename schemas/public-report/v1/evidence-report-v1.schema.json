@@ -23,7 +23,7 @@
       "const": "protocol-lab.evidence-report.v1"
     },
     "runId": {
-      "$ref": "#/definitions/nonEmptyString"
+      "$ref": "#/definitions/identifier"
     },
     "generatedAt": {
       "$ref": "#/definitions/dateTime"
@@ -35,11 +35,12 @@
         "runId",
         "timestamp",
         "processorCount",
-        "warnings"
+        "warnings",
+        "evidenceTier"
       ],
       "properties": {
         "runId": {
-          "$ref": "#/definitions/nonEmptyString"
+          "$ref": "#/definitions/identifier"
         },
         "timestamp": {
           "$ref": "#/definitions/dateTime"
@@ -51,9 +52,6 @@
           "type": "string"
         },
         "gitCommit": {
-          "type": "string"
-        },
-        "hostName": {
           "type": "string"
         },
         "operatingSystem": {
@@ -80,7 +78,7 @@
           "type": "string"
         },
         "evidenceTier": {
-          "type": "string"
+          "$ref": "#/definitions/profile"
         },
         "warnings": {
           "$ref": "#/definitions/stringArray"
@@ -100,7 +98,8 @@
       "type": "array",
       "items": {
         "$ref": "#/definitions/cell"
-      }
+      },
+      "minItems": 1
     },
     "comparisonGroups": {
       "type": "array",
@@ -118,13 +117,15 @@
       "type": "array",
       "items": {
         "$ref": "#/definitions/artifactEntry"
-      }
+      },
+      "minItems": 1
     }
   },
   "definitions": {
     "nonEmptyString": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "dateTime": {
       "type": "string",
@@ -202,7 +203,9 @@
         "notApplicable",
         "inconclusive",
         "infrastructureFailure",
-        "proofArtifacts"
+        "proofArtifacts",
+        "unavailable",
+        "notRun"
       ],
       "properties": {
         "passed": {
@@ -238,16 +241,27 @@
                 "$ref": "#/definitions/nonEmptyString"
               },
               "status": {
-                "$ref": "#/definitions/nonEmptyString"
+                "$ref": "#/definitions/validationStatus"
               },
               "proofDirectory": {
-                "type": "string"
+                "$ref": "#/definitions/artifactDirectory"
               },
               "artifacts": {
-                "$ref": "#/definitions/stringArray"
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/artifactPath"
+                },
+                "uniqueItems": true
               }
             }
-          }
+          },
+          "minItems": 1
+        },
+        "unavailable": {
+          "$ref": "#/definitions/count"
+        },
+        "notRun": {
+          "$ref": "#/definitions/count"
         }
       }
     },
@@ -287,19 +301,37 @@
         "acceptedDetails": {
           "type": "array",
           "items": {
-            "$ref": "#/definitions/benchmarkItem"
+            "$ref": "#/definitions/benchmarkItem",
+            "properties": {
+              "benchmarkStatus": {
+                "const": "accepted"
+              },
+              "evidenceTier": {
+                "const": "benchmark"
+              }
+            }
           }
         },
         "rejectedDetails": {
           "type": "array",
           "items": {
-            "$ref": "#/definitions/benchmarkItem"
+            "$ref": "#/definitions/benchmarkItem",
+            "properties": {
+              "benchmarkStatus": {
+                "const": "rejected"
+              }
+            }
           }
         },
         "notRunDetails": {
           "type": "array",
           "items": {
-            "$ref": "#/definitions/benchmarkItem"
+            "$ref": "#/definitions/benchmarkItem",
+            "properties": {
+              "benchmarkStatus": {
+                "const": "not-run"
+              }
+            }
           }
         }
       }
@@ -314,7 +346,9 @@
         "connections",
         "streamsPerConnection",
         "repetition",
-        "benchmarkStatus"
+        "benchmarkStatus",
+        "cellKey",
+        "evidenceTier"
       ],
       "properties": {
         "implementationId": {
@@ -336,13 +370,16 @@
           "$ref": "#/definitions/count"
         },
         "benchmarkStatus": {
-          "$ref": "#/definitions/nonEmptyString"
+          "$ref": "#/definitions/benchmarkStatus"
         },
         "reason": {
           "type": "string"
         },
         "evidenceTier": {
-          "type": "string"
+          "$ref": "#/definitions/profile"
+        },
+        "cellKey": {
+          "$ref": "#/definitions/identifier"
         }
       }
     },
@@ -370,14 +407,23 @@
         "measurements",
         "artifacts",
         "warnings",
-        "errors"
+        "errors",
+        "implementationPackage",
+        "scenarioPackage",
+        "testExecutorId",
+        "testExecutorPackage",
+        "scenarioVersion",
+        "scenarioSha256",
+        "loadProfileId",
+        "loadProfilePurpose"
       ],
       "properties": {
         "cellKey": {
-          "$ref": "#/definitions/nonEmptyString"
+          "type": "string",
+          "pattern": "^(?!(?:internal|private|local|src|home|users|workspace|root|tmp)(?:[._/-]|$))[a-z0-9]+(?:[._-][a-z0-9]+)*(?![\\s\\S])"
         },
         "implementationId": {
-          "$ref": "#/definitions/nonEmptyString"
+          "$ref": "#/definitions/identifier"
         },
         "implementationName": {
           "type": "string"
@@ -386,7 +432,7 @@
           "$ref": "#/definitions/packageReference"
         },
         "scenarioId": {
-          "$ref": "#/definitions/nonEmptyString"
+          "$ref": "#/definitions/identifier"
         },
         "scenarioName": {
           "type": "string"
@@ -395,7 +441,7 @@
           "$ref": "#/definitions/packageReference"
         },
         "testExecutorId": {
-          "type": "string"
+          "$ref": "#/definitions/identifier"
         },
         "testExecutorPackage": {
           "$ref": "#/definitions/packageReference"
@@ -404,28 +450,36 @@
           "$ref": "#/definitions/nonEmptyString"
         },
         "protocol": {
-          "$ref": "#/definitions/nonEmptyString"
+          "$ref": "#/definitions/identifier"
         },
         "requestedProtocol": {
           "type": "string"
         },
         "provenProtocol": {
-          "type": "string"
+          "$ref": "#/definitions/identifier"
         },
         "role": {
           "type": "string"
         },
         "executionProfile": {
-          "type": "string"
+          "$ref": "#/definitions/profile"
         },
         "loadProfileId": {
-          "type": "string"
+          "$ref": "#/definitions/identifier"
         },
         "loadProfileTitle": {
           "type": "string"
         },
         "loadProfilePurpose": {
-          "type": "string"
+          "enum": [
+            "smoke",
+            "diagnostic",
+            "regression",
+            "comparison",
+            "stress",
+            "soak",
+            "publishable-benchmark"
+          ]
         },
         "LoadGenerator": {
           "type": "string"
@@ -489,8 +543,261 @@
         },
         "errors": {
           "$ref": "#/definitions/stringArray"
+        },
+        "scenarioVersion": {
+          "$ref": "#/definitions/version"
+        },
+        "scenarioSha256": {
+          "$ref": "#/definitions/sha256"
+        },
+        "independentPeer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "version",
+            "role",
+            "sha256"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]*(?![\\s\\S])"
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^[0-9]+(?:[.][0-9]+)+(?:[-+][A-Za-z0-9.-]+)?(?![\\s\\S])"
+            },
+            "role": {
+              "const": "client"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "maxLength": 64
+            }
+          }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scenarioId": {
+                "enum": [
+                  "quic.transport.handshake-cold",
+                  "http3.core.status"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "independentPeer"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "benchmark": {
+                "properties": {
+                  "status": {
+                    "const": "accepted"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "executionProfile": {
+                "const": "benchmark"
+              },
+              "loadProfilePurpose": {
+                "enum": [
+                  "comparison",
+                  "publishable-benchmark"
+                ]
+              },
+              "durationSeconds": {
+                "minimum": 1
+              },
+              "connections": {
+                "minimum": 1
+              },
+              "errors": {
+                "maxItems": 0
+              },
+              "validation": {
+                "properties": {
+                  "status": {
+                    "const": "passed"
+                  },
+                  "observations": {
+                    "items": {
+                      "properties": {
+                        "diagnosticOnly": {
+                          "const": false
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "benchmark": {
+                "required": [
+                  "evidenceClass",
+                  "comparabilityStatus"
+                ],
+                "properties": {
+                  "parsedMetricsAvailable": {
+                    "const": true
+                  },
+                  "evidenceClass": {
+                    "const": "benchmark"
+                  },
+                  "comparabilityStatus": {
+                    "const": "comparable"
+                  },
+                  "comparabilityWarnings": {
+                    "maxItems": 0
+                  }
+                },
+                "not": {
+                  "required": [
+                    "failureReason"
+                  ]
+                }
+              },
+              "topologyProvenance": {
+                "properties": {
+                  "evidenceClass": {
+                    "const": "benchmark"
+                  }
+                }
+              },
+              "measurements": {
+                "minItems": 1
+              },
+              "artifacts": {
+                "minItems": 1,
+                "items": {
+                  "properties": {
+                    "exists": {
+                      "const": true
+                    }
+                  }
+                },
+                "allOf": [
+                  {
+                    "contains": {
+                      "properties": {
+                        "name": {
+                          "const": "validation.json"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "contains": {
+                      "properties": {
+                        "name": {
+                          "const": "result.json"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "provenProtocol"
+            ]
+          },
+          "else": {
+            "properties": {
+              "measurements": {
+                "maxItems": 0
+              },
+              "benchmark": {
+                "properties": {
+                  "parsedMetricsAvailable": {
+                    "const": false
+                  },
+                  "evidenceClass": {
+                    "const": "diagnostic"
+                  },
+                  "comparabilityStatus": {
+                    "const": "not-comparable"
+                  },
+                  "evidenceReasons": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "properties": {
+                "validation": {
+                  "properties": {
+                    "status": {
+                      "const": "passed"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "benchmark": {
+                "properties": {
+                  "status": {
+                    "const": "not-run"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "validation": {
+                "properties": {
+                  "status": {
+                    "const": "passed"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "provenProtocol"
+            ],
+            "properties": {
+              "artifacts": {
+                "contains": {
+                  "properties": {
+                    "name": {
+                      "const": "validation.json"
+                    },
+                    "exists": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "cellTelemetry": {
       "type": "object",
@@ -530,7 +837,36 @@
         "docker": {
           "$ref": "#/definitions/dockerTelemetry"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "present": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "process": {
+                "properties": {
+                  "available": {
+                    "const": false
+                  }
+                }
+              },
+              "docker": {
+                "properties": {
+                  "available": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "loadGeneratorTelemetry": {
       "type": "object",
@@ -558,7 +894,36 @@
         "requestOutcome": {
           "$ref": "#/definitions/loadGeneratorRequestOutcomeTelemetry"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "present": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "process": {
+                "properties": {
+                  "available": {
+                    "const": false
+                  }
+                }
+              },
+              "docker": {
+                "properties": {
+                  "available": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "processTelemetry": {
       "type": "object",
@@ -592,12 +957,61 @@
           "$ref": "#/definitions/count"
         },
         "summaryArtifact": {
-          "type": "string"
+          "$ref": "#/definitions/artifactPath"
         },
         "warnings": {
           "$ref": "#/definitions/stringArray"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "available": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sampleCount": {
+                "const": 0
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "cpuTimeDeltaSeconds"
+                  ]
+                },
+                {
+                  "required": [
+                    "logicalProcessorCount"
+                  ]
+                },
+                {
+                  "required": [
+                    "memoryMaxBytes"
+                  ]
+                },
+                {
+                  "required": [
+                    "processId"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "properties": {
+              "sampleCount": {
+                "minimum": 1
+              }
+            }
+          }
+        }
+      ]
     },
     "dockerTelemetry": {
       "type": "object",
@@ -630,12 +1044,66 @@
           "$ref": "#/definitions/count"
         },
         "summaryArtifact": {
-          "type": "string"
+          "$ref": "#/definitions/artifactPath"
         },
         "warnings": {
           "$ref": "#/definitions/stringArray"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "available": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sampleCount": {
+                "const": 0
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "cpuMaxPercent"
+                  ]
+                },
+                {
+                  "required": [
+                    "memoryMaxBytes"
+                  ]
+                },
+                {
+                  "required": [
+                    "networkRxBytesDelta"
+                  ]
+                },
+                {
+                  "required": [
+                    "networkTxBytesDelta"
+                  ]
+                },
+                {
+                  "required": [
+                    "saturationStatus"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "properties": {
+              "sampleCount": {
+                "minimum": 1
+              }
+            }
+          }
+        }
+      ]
     },
     "loadGeneratorSaturationTelemetry": {
       "type": "object",
@@ -727,7 +1195,7 @@
           "$ref": "#/definitions/nonEmptyString"
         },
         "networkPath": {
-          "$ref": "#/definitions/nonEmptyString"
+          "$ref": "#/definitions/identifier"
         },
         "networkProfile": {
           "type": "string"
@@ -775,9 +1243,6 @@
         "physicalHostLabel": {
           "type": "string"
         },
-        "ipAddress": {
-          "type": "string"
-        },
         "source": {
           "$ref": "#/definitions/nonEmptyString"
         }
@@ -787,16 +1252,12 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "hostName",
         "physicalHostLabel",
         "operatingSystem",
         "processorCount",
         "totalAvailableMemoryBytes"
       ],
       "properties": {
-        "hostName": {
-          "type": "string"
-        },
         "physicalHostLabel": {
           "$ref": "#/definitions/nonEmptyString"
         },
@@ -864,13 +1325,13 @@
       ],
       "properties": {
         "packageId": {
-          "$ref": "#/definitions/nonEmptyString"
+          "$ref": "#/definitions/identifier"
         },
         "packageVersion": {
-          "$ref": "#/definitions/nonEmptyString"
+          "$ref": "#/definitions/version"
         },
         "sha256": {
-          "$ref": "#/definitions/nonEmptyString"
+          "$ref": "#/definitions/sha256"
         }
       }
     },
@@ -887,10 +1348,10 @@
       ],
       "properties": {
         "status": {
-          "$ref": "#/definitions/nonEmptyString"
+          "$ref": "#/definitions/validationStatus"
         },
         "summary": {
-          "type": "string"
+          "$ref": "#/definitions/nonEmptyString"
         },
         "provenProtocol": {
           "type": "string"
@@ -901,20 +1362,69 @@
         "observations": {
           "type": "array",
           "items": {
-            "type": "object"
-          }
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "checkId",
+              "outcome",
+              "diagnosticOnly"
+            ],
+            "properties": {
+              "checkId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*(?![\\s\\S])"
+              },
+              "outcome": {
+                "$ref": "#/definitions/validationStatus"
+              },
+              "diagnosticOnly": {
+                "type": "boolean"
+              }
+            }
+          },
+          "uniqueItems": true
         },
         "proofArtifacts": {
           "type": "array",
           "items": {
-            "type": "object"
-          }
+            "$ref": "#/definitions/artifactPath"
+          },
+          "uniqueItems": true
         },
         "warnings": {
           "$ref": "#/definitions/stringArray"
         },
         "errors": {
           "$ref": "#/definitions/stringArray"
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "passed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "observations": {
+            "minItems": 1,
+            "items": {
+              "properties": {
+                "outcome": {
+                  "const": "passed"
+                }
+              }
+            }
+          },
+          "proofArtifacts": {
+            "contains": {
+              "pattern": "/validation[.]json$"
+            }
+          },
+          "errors": {
+            "maxItems": 0
+          }
         }
       }
     },
@@ -929,7 +1439,7 @@
       ],
       "properties": {
         "status": {
-          "$ref": "#/definitions/nonEmptyString"
+          "$ref": "#/definitions/benchmarkStatus"
         },
         "failureReason": {
           "type": "string"
@@ -938,13 +1448,22 @@
           "type": "boolean"
         },
         "evidenceClass": {
-          "type": "string"
+          "enum": [
+            "benchmark",
+            "diagnostic"
+          ]
         },
         "comparabilityStatus": {
-          "type": "string"
+          "enum": [
+            "comparable",
+            "not-comparable"
+          ]
         },
         "evidenceReasons": {
-          "$ref": "#/definitions/stringArray"
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/nonEmptyString"
+          }
         },
         "comparabilityWarnings": {
           "$ref": "#/definitions/stringArray"
@@ -973,7 +1492,6 @@
             "memory",
             "cpu",
             "network",
-            "diagnostic",
             "protocol",
             "custom"
           ]
@@ -982,10 +1500,11 @@
           "$ref": "#/definitions/nonEmptyString"
         },
         "source": {
-          "$ref": "#/definitions/nonEmptyString"
+          "const": "runner"
         },
         "value": {
-          "type": "number"
+          "type": "number",
+          "minimum": 0
         },
         "statistic": {
           "type": "string"
@@ -1005,19 +1524,42 @@
       ],
       "properties": {
         "name": {
-          "$ref": "#/definitions/nonEmptyString"
+          "type": "string",
+          "pattern": "^(?!(?:internal|private|local|src|home|users|workspace|root|tmp)(?:[._/-]|$))[a-z0-9]+(?:[._-][a-z0-9]+)*(?![\\s\\S])"
         },
         "path": {
-          "type": "string"
+          "$ref": "#/definitions/artifactPath"
         },
         "exists": {
           "type": "boolean"
+        },
+        "sha256": {
+          "$ref": "#/definitions/sha256"
+        }
+      },
+      "if": {
+        "properties": {
+          "exists": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "sha256"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "sha256"
+          ]
         }
       }
     },
     "comparisonGroup": {
       "type": "object",
-      "additionalProperties": true,
+      "additionalProperties": false,
       "required": [
         "scenarioId",
         "protocol",
@@ -1034,11 +1576,23 @@
         "entries": {
           "type": "array",
           "items": {
-            "type": "object"
-          }
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cellKey"
+            ],
+            "properties": {
+              "cellKey": {
+                "$ref": "#/definitions/identifier"
+              }
+            }
+          },
+          "minItems": 1,
+          "uniqueItems": true
         },
         "comparabilityWarnings": {
-          "$ref": "#/definitions/stringArray"
+          "$ref": "#/definitions/stringArray",
+          "maxItems": 0
         }
       }
     },
@@ -1074,7 +1628,7 @@
           "$ref": "#/definitions/nonEmptyString"
         },
         "cellDirectory": {
-          "type": "string"
+          "$ref": "#/definitions/artifactDirectory"
         },
         "files": {
           "type": "array",
@@ -1083,6 +1637,143 @@
           }
         }
       }
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    },
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]*(?![\\s\\S])"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+(?:[.][0-9]+)+(?:[-+][A-Za-z0-9.-]+)?(?![\\s\\S])"
+    },
+    "artifactDirectory": {
+      "type": "string",
+      "pattern": "^artifacts/(?!(?:internal|private|local|src|home|users|workspace|root|tmp)(?:[._/-]|$))[a-z0-9]+(?:[._-][a-z0-9]+)*(?![\\s\\S])"
+    },
+    "artifactPath": {
+      "type": "string",
+      "pattern": "^artifacts/(?!(?:internal|private|local|src|home|users|workspace|root|tmp)(?:[._/-]|$))[a-z0-9]+(?:[._-][a-z0-9]+)*/(?!(?:internal|private|local|src|home|users|workspace|root|tmp)(?:[._/-]|$))[a-z0-9]+(?:[._-][a-z0-9]+)*(?![\\s\\S])"
+    },
+    "validationStatus": {
+      "enum": [
+        "passed",
+        "failed",
+        "unsupported",
+        "unavailable",
+        "not-applicable",
+        "not-run",
+        "inconclusive",
+        "infrastructure-failed"
+      ]
+    },
+    "profile": {
+      "enum": [
+        "smoke",
+        "diagnostic",
+        "regression",
+        "benchmark",
+        "soak"
+      ]
+    },
+    "benchmarkStatus": {
+      "enum": [
+        "accepted",
+        "rejected",
+        "not-run"
+      ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "not": {
+          "properties": {
+            "identity": {
+              "properties": {
+                "evidenceTier": {
+                  "const": "benchmark"
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "cells": {
+            "items": {
+              "not": {
+                "properties": {
+                  "benchmark": {
+                    "properties": {
+                      "status": {
+                        "const": "accepted"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "not": {
+          "properties": {
+            "cells": {
+              "contains": {
+                "properties": {
+                  "benchmark": {
+                    "properties": {
+                      "status": {
+                        "const": "accepted"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "comparisonGroups": {
+            "maxItems": 0
+          },
+          "benchmarkAcceptance": {
+            "properties": {
+              "acceptedBenchmarks": {
+                "const": 0
+              },
+              "acceptedDetails": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "benchmarkAcceptance": {
+            "properties": {
+              "acceptedBenchmarks": {
+                "minimum": 1
+              },
+              "acceptedDetails": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

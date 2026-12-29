@@ -33,6 +33,9 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
+          from collections import Counter
+          from copy import deepcopy
+          from jsonschema.exceptions import ValidationError
           import hashlib
           import json
           import pathlib
@@ -55,12 +58,22 @@ jobs:
           def load_json(path: pathlib.Path):
               return json.loads(path.read_text(encoding="utf-8"))
 
+          def unique_fields(pairs):
+              fields = dict(pairs)
+              if len(fields) != len(pairs):
+                  raise ValueError("duplicate object member")
+              return fields
+
+          def invalid_number(value):
+              raise ValueError(f"invalid JSON number {value}")
+
           json_docs = {}
           for path in sorted(root.rglob("*.json")):
               if ".git" in path.parts:
                   continue
               try:
-                  json_docs[path] = json.loads(path.read_text(encoding="utf-8"))
+                  json_docs[path] = json.loads(path.read_text(encoding="utf-8"),
+                                                   object_pairs_hook=unique_fields, parse_constant=invalid_number)
               except Exception as exc:
                   errors.append(f"{rel(path)}: invalid JSON: {exc}")
 
@@ -306,31 +319,6 @@ jobs:
           elif adapter_manifest_validator.is_valid(invalid_adapter_manifest):
               errors.append(
                   f"{rel(invalid_adapter_manifest_path)}: invalid adapter manifest fixture unexpectedly passes schema validation"
-              )
-
-          valid_evidence_report_paths = [
-              root / "fixtures" / "public-contracts" / "public-reports" / "valid" / "minimal-evidence-report.json",
-              root / "fixtures" / "public-contracts" / "public-reports" / "valid" / "diagnostic-unsupported-evidence-report.json",
-          ]
-          for valid_evidence_report_path in valid_evidence_report_paths:
-              valid_evidence_report = json_docs.get(valid_evidence_report_path)
-              if valid_evidence_report is None:
-                  errors.append(f"{rel(valid_evidence_report_path)}: evidence report fixture is missing or invalid JSON")
-              else:
-                  for error in evidence_report_validator.iter_errors(valid_evidence_report):
-                      errors.append(
-                          f"{rel(valid_evidence_report_path)}: evidence report schema at {error.json_path}: {error.message}"
-                      )
-
-          invalid_evidence_report_path = (
-              root / "fixtures" / "public-contracts" / "public-reports" / "invalid" / "evidence-report-missing-schema-version.json"
-          )
-          invalid_evidence_report = json_docs.get(invalid_evidence_report_path)
-          if invalid_evidence_report is None:
-              errors.append(f"{rel(invalid_evidence_report_path)}: evidence report fixture is missing or invalid JSON")
-          elif evidence_report_validator.is_valid(invalid_evidence_report):
-              errors.append(
-                  f"{rel(invalid_evidence_report_path)}: invalid evidence report fixture unexpectedly passes schema validation"
               )
 
           grpc_service_valid_roots = {
@@ -1172,6 +1160,236 @@ jobs:
                       errors.append(f"{rel(prepare_path)}: scenarioVersion does not match scenarioDocument")
               if prepare_path.is_relative_to(invalid_prepare_root) and prepare_v2_validator.is_valid(prepare):
                   errors.append(f"{rel(prepare_path)}: invalid executor prepare v2 fixture unexpectedly passes schema validation")
+
+          # Evidence Report v1 uses the same package, scenario and load indexes as run plans.
+          reports = root / "fixtures/public-contracts/public-reports"
+          Draft202012Validator.check_schema(evidence_report_schema)
+
+          def canonical_digest(document):
+              data = json.dumps(document, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+              return hashlib.sha256(data.encode("utf-8")).hexdigest()
+
+          def require(condition, reason):
+              if not condition:
+                  raise ValueError(reason)
+
+          def file_digest(path):
+              require(path.is_file() and path.resolve() == path, f"missing or indirect file {rel(path)}")
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          def check_snapshot(cell, role, provides):
+              snapshot = cell[role + "Package"]
+              path = package_index.get((snapshot["packageId"], snapshot["packageVersion"]))
+              require(path and not path.is_relative_to(package_fixture_root / "invalid"), "unknown package")
+              entries = json_docs[path].get(provides, [])
+              require(any(e[role + "Id"] == cell[role + "Id"] and cell["protocol"] in e["protocols"]
+                          and cell["scenarioId"] in e.get("scenarios", [cell["scenarioId"]])
+                          for e in entries), "package selection")
+              files = {p.relative_to(path.parent).as_posix(): file_digest(p)
+                       for p in path.parent.rglob("*") if p.is_file()}
+              require(canonical_digest(files) == snapshot["sha256"], "package digest")
+              return path.parent
+
+          def check_cell(report, cell, index):
+              key = cell["cellKey"]
+              sc_path = scenario_ids.get(cell["scenarioId"])
+              require(sc_path, "unknown scenario")
+              sc = yaml_docs[sc_path]
+              require(cell["scenarioVersion"] == sc.get("version") and cell["scenarioSha256"] == canonical_digest(sc),
+                      "scenario revision")
+              require(cell.get("independentPeer") == sc.get("independentPeer")
+                      and cell["implementationId"] != cell.get("independentPeer", {}).get("id"), "peer pin")
+              require(cell["role"] in sc["roles"] and cell["family"] == sc["family"]
+                      and all(cell.get(k, sc["protocol"]) == sc["protocol"]
+                              for k in ("protocol", "requestedProtocol", "provenProtocol")), "protocol lane")
+              package = check_snapshot(cell, "scenario", "providedScenarios")
+              require(yaml_docs.get(package / rel(sc_path)) == sc, "packaged scenario")
+              check_snapshot(cell, "implementation", "providedImplementations")
+              check_snapshot(cell, "testExecutor", "providedTestExecutors")
+              profile = yaml_docs.get(load_profile_ids.get(cell.get("loadProfileId")))
+              require(profile and cell.get("loadProfilePurpose") == profile["purpose"], "load profile")
+              validation = cell["validation"]
+              checks = [item["checkId"] for item in validation["observations"]]
+              expected = set(sc["validation"]["checks"])
+              require(len(checks) == len(set(checks)) and set(checks) <= expected, "unknown or duplicate check")
+              if validation["status"] == "passed":
+                  require(set(checks) == expected, "incomplete checks")
+                  require(validation.get("provenProtocol", sc["protocol"]) == sc["protocol"]
+                          and cell.get("provenProtocol") == sc["protocol"], "protocol proof")
+
+              directory = "artifacts/" + key
+              files = cell["artifacts"]
+              paths = set()
+              for item in files:
+                  require(item["path"] == directory + "/" + item["name"],
+                          "artifact path")
+                  path = reports / item["path"]
+                  require(path.resolve() == path and path.exists() == item["exists"], "artifact availability")
+                  if item["exists"]:
+                      require(file_digest(path) == item["sha256"], "artifact digest")
+                      paths.add(item["path"])
+              require(index == dict(cellKey=key, cellDirectory=directory, files=files), "artifact index")
+              require(len(files) == len({a["path"] for a in files}), "duplicate artifact")
+              require(set(validation["proofArtifacts"]) <= paths, "unresolved proof")
+              for party in ("target", "loadGenerator"):
+                  for source in ("process", "docker"):
+                      telemetry = cell.get("telemetry", {}).get(party, {}).get(source, {})
+                      if "summaryArtifact" in telemetry:
+                          require(telemetry["summaryArtifact"] in paths, "unresolved telemetry")
+              bindings = {"validation.json": "validation", "result.json": "measurements"}
+              if validation["status"] == "passed":
+                  require(directory + "/validation.json" in validation["proofArtifacts"], "missing validation")
+              if cell["benchmark"]["status"] == "accepted":
+                  shape = profile.get({"h3": "http3"}.get(sc["protocol"], sc["protocol"]), {})
+                  require(all(cell[k] == shape.get(k, cell[k]) for k in ("connections", "streamsPerConnection")), "load shape")
+                  require(all(directory + "/" + name in paths for name in sc["artifacts"]["required"]), "missing result")
+                  names = [m["name"] for m in cell["measurements"]]
+                  require(len(set(names)) == len(names) and set(names) == set(sc["requiredMetrics"]), "sample metrics")
+                  require(all(cell[k] == profile[k] for k in ("durationSeconds", "warmupSeconds")), "load window")
+              for name, field in bindings.items():
+                  path = directory + "/" + name
+                  if path in paths:
+                      source = json_docs.get(reports / path)
+                      keys = ("cellKey", "scenarioId", "scenarioVersion", "scenarioSha256", "implementationId",
+                              "testExecutorId", "protocol", "independentPeer", "implementationPackage", "scenarioPackage",
+                              "testExecutorPackage", "executionProfile", "loadProfileId", "connections", "streamsPerConnection",
+                              "durationSeconds", "warmupSeconds", "repetition", field)
+                      expected_source = {k: cell[k] for k in keys if k in cell}
+                      expected_source["runId"] = report["runId"]
+                      require(canonical_digest(source) == canonical_digest(expected_source), "artifact content")
+
+          def by_cell(items):
+              result = {entry["cellKey"]: entry for entry in items}
+              require(len(result) == len(items), "duplicate cell key")
+              return result
+
+          def check_report(report):
+              # Check common path forms in narrative fields as well as typed artifact references.
+              def check_text(value):
+                  if isinstance(value, dict):
+                      for item in value.values():
+                          check_text(item)
+                  elif isinstance(value, list):
+                      for item in value:
+                          check_text(item)
+                  elif isinstance(value, str):
+                      require(not re.search(r"(?:^|[\s:=])[/~]|\\|(?:^|[\s/])(?:\.\.?|private|internal)/|%2[ef]|%5c", value, re.I),
+                              "unsafe text path")
+              check_text(report)
+              require(report["identity"]["runId"] == report["runId"], "run identity")
+              cells = by_cell(report["cells"])
+              index = by_cell(report["artifactIndex"])
+              summary = report["validationSummary"]
+              proofs = by_cell(summary["proofArtifacts"])
+              require(cells.keys() == index.keys() == proofs.keys(), "cell coverage")
+              counts = Counter()
+              benchmarks = Counter()
+              eligible = set()
+              for key, cell in cells.items():
+                  check_cell(report, cell, index[key])
+                  validation = cell["validation"]
+                  status = validation["status"]
+                  counts[status] += 1
+                  proof = proofs[key]
+                  require(proof["status"] == status and proof["artifacts"] == validation["proofArtifacts"]
+                          and proof.get("proofDirectory", index[key]["cellDirectory"]) == index[key]["cellDirectory"],
+                          "proof summary")
+                  outcome = cell["benchmark"]["status"]
+                  if outcome == "accepted":
+                      eligible.add(key)
+                  if outcome != "not-run":
+                      benchmarks[outcome + "Benchmarks"] += 1
+                  elif status != "passed":
+                      benchmarks["notRunUnsupported" if status == "unsupported" else "notRunValidationFailed"] += 1
+                  elif "failureReason" in cell["benchmark"]:
+                      reason = cell["benchmark"]["failureReason"]
+                      require(reason in ("notRunLoadGeneratorFailed", "notRunParserFailed"), "failure reason")
+                      benchmarks[reason] += 1
+
+              aliases = {"notApplicable": "not-applicable", "notRun": "not-run", "infrastructureFailure": "infrastructure-failed"}
+              require(all(value == counts[aliases.get(k, k)] for k, value in summary.items() if k != "proofArtifacts"),
+                      "validation counts")
+              matrix = report["matrixSummary"]
+              require(matrix["totalCells"] == len(cells) and matrix["unsupportedCells"] == counts["unsupported"]
+                      and matrix["supportedCells"] == len(cells) - counts["unsupported"]
+                      and len(matrix["unsupportedCellDetails"]) == counts["unsupported"]
+                      and sum(v for k, v in matrix.items() if not k.endswith(("Cells", "Details"))) == counts["unsupported"],
+                      "matrix counts")
+              for k, value in report["benchmarkAcceptance"].items():
+                  if not k.endswith("Details"):
+                      require(value == benchmarks[k], "benchmark counts")
+                      continue
+                  details = by_cell(value)
+                  outcome = {"acceptedDetails": "accepted", "rejectedDetails": "rejected", "notRunDetails": "not-run"}[k]
+                  expected = {key for key, c in cells.items() if c["benchmark"]["status"] == outcome
+                              and (outcome != "not-run" or c["validation"]["status"] != "passed"
+                                   or "failureReason" in c["benchmark"])}
+                  require(details.keys() == expected, "benchmark membership")
+                  for key, detail in details.items():
+                      cell = cells[key]
+                      require(detail["evidenceTier"] == cell["executionProfile"]
+                              and all(detail[f] == cell[f] for f in ("implementationId", "scenarioId", "protocol",
+                                      "connections", "streamsPerConnection", "repetition")), "benchmark identity")
+              for group in report["comparisonGroups"]:
+                  basis = None
+                  for entry in group["entries"]:
+                      key = entry["cellKey"]
+                      require(key in eligible and all(group[f] == cells[key][f] for f in ("scenarioId", "protocol")),
+                              "ineligible comparison")
+                      cell = cells[key]
+                      context = [cell.get(f) for f in ("scenarioSha256", "scenarioPackage", "testExecutorPackage",
+                                 "testExecutorId", "role", "networkProfile", "loadProfileId", "connections",
+                                 "streamsPerConnection", "durationSeconds", "warmupSeconds", "topologyProvenance")]
+                      require(basis is None or basis == context, "incompatible comparison")
+                      basis = context
+                      eligible.remove(key)
+
+          for fixture in ("http3-core-status", "quic-transport-handshake"):
+              example = json_docs[root / f"fixtures/public-contracts/scenarios/valid/{fixture}-scenario.json"]
+              if example != yaml_docs[scenario_ids[example["id"]]]:
+                  errors.append(f"{fixture}: scenario fixture differs from canonical scenario")
+
+          valid_reports = {p: doc for p, doc in json_docs.items() if p.is_relative_to(reports / "valid")}
+          for name, doc in valid_reports.items():
+              try:
+                  evidence_report_validator.validate(doc)
+                  check_report(doc)
+              except (ValidationError, ValueError) as exc:
+                  errors.append(f"{rel(name)}: {exc}")
+          invalid_reports = {p: doc for p, doc in json_docs.items() if p.is_relative_to(reports / "invalid")}
+          if reports / "invalid/evidence-report-missing-schema-version.json" not in invalid_reports:
+              errors.append("Missing invalid report fixture")
+          for path, doc in invalid_reports.items():
+              if evidence_report_validator.is_valid(doc):
+                  errors.append(f"{rel(path)}: invalid report passes schema validation")
+
+          # Each negative case changes a single field of a validated fixture.
+          cases = json_docs[reports / "negative-cases.json"]
+          if not cases or any(not mutations for mutations in cases.values()):
+              errors.append("Missing negative report cases")
+          for fixture, mutations in cases.items():
+              for case in mutations:
+                  report = deepcopy(valid_reports[reports / "valid" / fixture])
+                  target = report
+                  *parents, field = case["field"].split(".")
+                  for part in parents:
+                      target = target[int(part) if part.isdigit() else part]
+                  if "value" in case:
+                      target[field] = case["value"]
+                  else:
+                      del target[field]
+                  try:
+                      evidence_report_validator.validate(report)
+                      check_report(report)
+                  except ValidationError:
+                      actual = "schema"
+                  except ValueError as exc:
+                      actual = str(exc)
+                  else:
+                      actual = "accepted"
+                  if actual != case["reject"]:
+                      errors.append(f"{fixture} {case['field']}: expected {case['reject']}, got {actual}")
+          print(f"Checked {len(valid_reports)} evidence reports and {sum(map(len, cases.values()))} negative cases.")
 
           forbidden_dirs = {
               "src", "tests", "scripts", "servers", "tools",

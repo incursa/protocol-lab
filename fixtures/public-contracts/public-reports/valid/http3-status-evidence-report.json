@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "protocol-lab.evidence-report.v1",
+  "runId": "run-http3-benchmark",
+  "generatedAt": "2026-06-14T12:00:00Z",
+  "identity": {
+    "runId": "run-http3-benchmark",
+    "timestamp": "2026-06-14T12:00:00Z",
+    "processorCount": 0,
+    "evidenceTier": "benchmark",
+    "warnings": [
+      "Synthetic contract fixture only."
+    ]
+  },
+  "matrixSummary": {
+    "totalCells": 1,
+    "supportedCells": 1,
+    "unsupportedCells": 0,
+    "missingCapability": 0,
+    "missingLoadGenerator": 0,
+    "incompatibleTrafficShape": 0,
+    "incompatibleLoadProfile": 0,
+    "experimentalDisabled": 0,
+    "placeholderNotRunnable": 0,
+    "otherUnsupported": 0,
+    "unsupportedCellDetails": []
+  },
+  "validationSummary": {
+    "passed": 1,
+    "failed": 0,
+    "unsupported": 0,
+    "notApplicable": 0,
+    "inconclusive": 0,
+    "infrastructureFailure": 0,
+    "proofArtifacts": [
+      {
+        "cellKey": "http3-benchmark",
+        "status": "passed",
+        "artifacts": [
+          "artifacts/http3-benchmark/validation.json"
+        ]
+      }
+    ],
+    "unavailable": 0,
+    "notRun": 0
+  },
+  "benchmarkAcceptance": {
+    "acceptedBenchmarks": 1,
+    "rejectedBenchmarks": 0,
+    "notRunValidationFailed": 0,
+    "notRunUnsupported": 0,
+    "notRunLoadGeneratorFailed": 0,
+    "notRunParserFailed": 0,
+    "acceptedDetails": [
+      {
+        "cellKey": "http3-benchmark",
+        "implementationId": "kestrel-http3",
+        "scenarioId": "http3.core.status",
+        "protocol": "h3",
+        "connections": 128,
+        "streamsPerConnection": 100,
+        "repetition": 0,
+        "evidenceTier": "benchmark",
+        "benchmarkStatus": "accepted"
+      }
+    ],
+    "rejectedDetails": [],
+    "notRunDetails": []
+  },
+  "cells": [
+    {
+      "cellKey": "http3-benchmark",
+      "implementationId": "kestrel-http3",
+      "implementationName": "kestrel-http3",
+      "implementationPackage": {
+        "packageId": "kestrel-http3",
+        "packageVersion": "0.0.0-fixture",
+        "sha256": "68d9251f5cea853e56f1239c33fd5951f9c269f181f8c7208417a503d494d0c8"
+      },
+      "scenarioId": "http3.core.status",
+      "scenarioName": "HTTP/3 Status",
+      "scenarioPackage": {
+        "packageId": "protocol-lab-http3-core-scenarios",
+        "packageVersion": "0.0.0-fixture",
+        "sha256": "4650ec338f298fd99afd7a52d49febdae3257762060e1c4de1f4ab0f7106f79e"
+      },
+      "testExecutorId": "protocol-lab-reference-http3-test-executor",
+      "testExecutorPackage": {
+        "packageId": "protocol-lab-reference-http3-test-executor",
+        "packageVersion": "0.1.1-fixture",
+        "sha256": "945d1d3c59889c83232ac1ca85f355182954073fcab90f1d987acf9537d84eb8"
+      },
+      "family": "http.application",
+      "protocol": "h3",
+      "role": "server",
+      "executionProfile": "benchmark",
+      "durationSeconds": 30,
+      "warmupSeconds": 10,
+      "repetition": 0,
+      "connections": 128,
+      "streamsPerConnection": 100,
+      "networkProfile": "clean",
+      "validation": {
+        "status": "passed",
+        "summary": "passed",
+        "observations": [
+          {
+            "checkId": "status",
+            "outcome": "passed",
+            "diagnosticOnly": false
+          },
+          {
+            "checkId": "json-keys",
+            "outcome": "passed",
+            "diagnosticOnly": false
+          },
+          {
+            "checkId": "protocol:h3",
+            "outcome": "passed",
+            "diagnosticOnly": false
+          }
+        ],
+        "proofArtifacts": [
+          "artifacts/http3-benchmark/validation.json"
+        ],
+        "warnings": [],
+        "errors": []
+      },
+      "benchmark": {
+        "status": "accepted",
+        "parsedMetricsAvailable": true,
+        "evidenceReasons": [],
+        "comparabilityWarnings": [],
+        "evidenceClass": "benchmark",
+        "comparabilityStatus": "comparable"
+      },
+      "measurements": [
+        {
+          "name": "requestsPerSecond",
+          "category": "throughput",
+          "unit": "requests/s",
+          "source": "runner",
+          "value": 42
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "validation.json",
+          "path": "artifacts/http3-benchmark/validation.json",
+          "exists": true,
+          "sha256": "33246e089f35867c02e9c4dcf3779366b05ae8a11f8558629f2e75d441f4e40b"
+        },
+        {
+          "name": "result.json",
+          "path": "artifacts/http3-benchmark/result.json",
+          "exists": true,
+          "sha256": "90573fd63e6c514eca38781df2c0b5db559178e85865bb9150b82dbfacb19a6e"
+        }
+      ],
+      "warnings": [],
+      "errors": [],
+      "scenarioVersion": "1.0",
+      "scenarioSha256": "fa4392a234cfba0a219ba2c3d014a56bba92331f5e87d6b98dd991a276e30ab8",
+      "independentPeer": {
+        "id": "aioquic",
+        "version": "1.2.0",
+        "role": "client",
+        "sha256": "f91263bb3f71948c5c8915b4d50ee370004f20a416f67fab3dcc90556c7e7199"
+      },
+      "loadProfilePurpose": "comparison",
+      "loadProfileId": "http3-comparison",
+      "provenProtocol": "h3"
+    }
+  ],
+  "comparisonGroups": [
+    {
+      "scenarioId": "http3.core.status",
+      "protocol": "h3",
+      "entries": [
+        {
+          "cellKey": "http3-benchmark"
+        }
+      ],
+      "comparabilityWarnings": []
+    }
+  ],
+  "warnings": [],
+  "artifactIndex": [
+    {
+      "cellKey": "http3-benchmark",
+      "cellDirectory": "artifacts/http3-benchmark",
+      "files": [
+        {
+          "name": "validation.json",
+          "path": "artifacts/http3-benchmark/validation.json",
+          "exists": true,
+          "sha256": "33246e089f35867c02e9c4dcf3779366b05ae8a11f8558629f2e75d441f4e40b"
+        },
+        {
+          "name": "result.json",
+          "path": "artifacts/http3-benchmark/result.json",
+          "exists": true,
+          "sha256": "90573fd63e6c514eca38781df2c0b5db559178e85865bb9150b82dbfacb19a6e"
+        }
+      ]
+    }
+  ]
+}

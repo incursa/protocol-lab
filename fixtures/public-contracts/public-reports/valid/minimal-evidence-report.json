@@ -1,15 +1,15 @@
 {
   "schemaVersion": "protocol-lab.evidence-report.v1",
-  "runId": "run-2026-06-14-smoke",
+  "runId": "run-quic-smoke",
   "generatedAt": "2026-06-14T12:00:00Z",
   "identity": {
-    "runId": "run-2026-06-14-smoke",
+    "runId": "run-quic-smoke",
     "timestamp": "2026-06-14T12:00:00Z",
-    "suiteId": "http1-core-smoke",
-    "suiteTitle": "ProtocolLab HTTP/1 core smoke suite",
     "processorCount": 0,
     "evidenceTier": "smoke",
-    "warnings": []
+    "warnings": [
+      "Synthetic contract fixture only."
+    ]
   },
   "matrixSummary": {
     "totalCells": 1,
@@ -33,11 +33,15 @@
     "infrastructureFailure": 0,
     "proofArtifacts": [
       {
-        "cellKey": "cell-001",
+        "cellKey": "quic-smoke",
         "status": "passed",
-        "artifacts": ["validation.json"]
+        "artifacts": [
+          "artifacts/quic-smoke/validation.json"
+        ]
       }
-    ]
+    ],
+    "unavailable": 0,
+    "notRun": 0
   },
   "benchmarkAcceptance": {
     "acceptedBenchmarks": 0,
@@ -52,74 +56,112 @@
   },
   "cells": [
     {
-      "cellKey": "cell-001",
-      "implementationId": "example-implementation",
-      "implementationName": "Example Implementation",
+      "cellKey": "quic-smoke",
+      "implementationId": "protocol-lab-reference-quic-transport",
+      "implementationName": "protocol-lab-reference-quic-transport",
       "implementationPackage": {
-        "packageId": "org.protocol-lab.example.implementation",
-        "packageVersion": "1.0.0",
-        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        "packageId": "protocol-lab-reference-quic-transport",
+        "packageVersion": "0.0.0-fixture",
+        "sha256": "76d6d80aae8841e603d9a54a9d4e8d0bb293c689931885d0c8cf4c3bc2252e78"
       },
-      "scenarioId": "http1.core.plaintext",
-      "scenarioName": "HTTP plaintext response",
+      "scenarioId": "quic.transport.handshake-cold",
+      "scenarioName": "QUIC Cold Handshake",
       "scenarioPackage": {
-        "packageId": "org.protocol-lab.example.scenarios",
-        "packageVersion": "1.0.0",
-        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        "packageId": "protocol-lab-quic-transport-scenarios",
+        "packageVersion": "0.0.0-fixture",
+        "sha256": "d6a9963d6c601bf214d2af453266bc5431b157504246243fdc5964a10de904a8"
       },
-      "testExecutorId": "example-executor",
+      "testExecutorId": "protocol-lab-reference-quic-test-executor",
       "testExecutorPackage": {
-        "packageId": "org.protocol-lab.example.executor",
-        "packageVersion": "1.0.0",
-        "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        "packageId": "protocol-lab-reference-quic-test-executor",
+        "packageVersion": "0.1.1-fixture",
+        "sha256": "096ffd16656b9bc9629107db3ff58093e8b73205c7dca229ef3992f8a6c2f441"
       },
-      "family": "http",
-      "protocol": "h1",
+      "family": "quic.transport",
+      "protocol": "quic",
       "role": "server",
       "executionProfile": "smoke",
       "durationSeconds": 5,
-      "warmupSeconds": 0,
+      "warmupSeconds": 1,
       "repetition": 0,
       "connections": 1,
-      "streamsPerConnection": 1,
+      "streamsPerConnection": 0,
       "networkProfile": "clean",
       "validation": {
         "status": "passed",
-        "summary": "Scenario validation passed.",
-        "observations": [],
-        "proofArtifacts": [],
+        "summary": "passed",
+        "observations": [
+          {
+            "checkId": "handshake-completes",
+            "outcome": "passed",
+            "diagnosticOnly": false
+          },
+          {
+            "checkId": "fresh-session-handshake",
+            "outcome": "passed",
+            "diagnosticOnly": false
+          },
+          {
+            "checkId": "connection-success-count-matches-expected",
+            "outcome": "passed",
+            "diagnosticOnly": false
+          },
+          {
+            "checkId": "protocol:quic",
+            "outcome": "passed",
+            "diagnosticOnly": false
+          }
+        ],
+        "proofArtifacts": [
+          "artifacts/quic-smoke/validation.json"
+        ],
         "warnings": [],
         "errors": []
       },
       "benchmark": {
         "status": "not-run",
         "parsedMetricsAvailable": false,
-        "evidenceReasons": ["smoke profile does not claim benchmark evidence"],
+        "evidenceReasons": [
+          "smoke profile does not claim benchmark evidence"
+        ],
         "comparabilityWarnings": []
       },
       "measurements": [],
       "artifacts": [
         {
           "name": "validation.json",
-          "path": "artifacts/cell-001/validation.json",
-          "exists": true
+          "path": "artifacts/quic-smoke/validation.json",
+          "exists": true,
+          "sha256": "46118044e802c7e027f08c349331675eaab660ce975c0b5e9c50033dffa50a40"
         }
       ],
       "warnings": [],
-      "errors": []
+      "errors": [],
+      "scenarioVersion": "1.0",
+      "scenarioSha256": "a7f21b468ce5e4bf716f84da828f0dfefcc0f972b5ead4c661905f68c9e7d685",
+      "independentPeer": {
+        "id": "aioquic",
+        "version": "1.2.0",
+        "role": "client",
+        "sha256": "f91263bb3f71948c5c8915b4d50ee370004f20a416f67fab3dcc90556c7e7199"
+      },
+      "loadProfilePurpose": "smoke",
+      "loadProfileId": "quic-smoke",
+      "provenProtocol": "quic"
     }
   ],
   "comparisonGroups": [],
   "warnings": [],
   "artifactIndex": [
     {
-      "cellKey": "cell-001",
-      "cellDirectory": "artifacts/cell-001",
+      "cellKey": "quic-smoke",
+      "cellDirectory": "artifacts/quic-smoke",
       "files": [
         {
           "name": "validation.json",
-          "path": "artifacts/cell-001/validation.json",
-          "exists": true
+          "path": "artifacts/quic-smoke/validation.json",
+          "exists": true,
+          "sha256": "46118044e802c7e027f08c349331675eaab660ce975c0b5e9c50033dffa50a40"
         }
       ]
     }

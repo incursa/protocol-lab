@@ -1,0 +1,64 @@
+{
+  "cellKey": "http3-benchmark",
+  "scenarioId": "http3.core.status",
+  "scenarioVersion": "1.0",
+  "scenarioSha256": "fa4392a234cfba0a219ba2c3d014a56bba92331f5e87d6b98dd991a276e30ab8",
+  "implementationId": "kestrel-http3",
+  "testExecutorId": "protocol-lab-reference-http3-test-executor",
+  "protocol": "h3",
+  "independentPeer": {
+    "id": "aioquic",
+    "version": "1.2.0",
+    "role": "client",
+    "sha256": "f91263bb3f71948c5c8915b4d50ee370004f20a416f67fab3dcc90556c7e7199"
+  },
+  "implementationPackage": {
+    "packageId": "kestrel-http3",
+    "packageVersion": "0.0.0-fixture",
+    "sha256": "68d9251f5cea853e56f1239c33fd5951f9c269f181f8c7208417a503d494d0c8"
+  },
+  "scenarioPackage": {
+    "packageId": "protocol-lab-http3-core-scenarios",
+    "packageVersion": "0.0.0-fixture",
+    "sha256": "4650ec338f298fd99afd7a52d49febdae3257762060e1c4de1f4ab0f7106f79e"
+  },
+  "testExecutorPackage": {
+    "packageId": "protocol-lab-reference-http3-test-executor",
+    "packageVersion": "0.1.1-fixture",
+    "sha256": "945d1d3c59889c83232ac1ca85f355182954073fcab90f1d987acf9537d84eb8"
+  },
+  "executionProfile": "benchmark",
+  "loadProfileId": "http3-comparison",
+  "connections": 128,
+  "streamsPerConnection": 100,
+  "durationSeconds": 30,
+  "warmupSeconds": 10,
+  "repetition": 0,
+  "runId": "run-http3-benchmark",
+  "validation": {
+    "status": "passed",
+    "summary": "passed",
+    "observations": [
+      {
+        "checkId": "status",
+        "outcome": "passed",
+        "diagnosticOnly": false
+      },
+      {
+        "checkId": "json-keys",
+        "outcome": "passed",
+        "diagnosticOnly": false
+      },
+      {
+        "checkId": "protocol:h3",
+        "outcome": "passed",
+        "diagnosticOnly": false
+      }
+    ],
+    "proofArtifacts": [
+      "artifacts/http3-benchmark/validation.json"
+    ],
+    "warnings": [],
+    "errors": []
+  }
+}

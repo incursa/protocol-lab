@@ -151,6 +151,25 @@
         "satisfied_by": ["ARC-PL-REPORT"],
         "verified_by": ["VER-PL-PROTOCOL-LANE-NORMALIZATION-0001"]
       }
+    },
+    {
+      "id": "REQ-PL-REPORT-0008",
+      "title": "Reproducible Evidence Report v1 cells",
+      "statement": "Each cell MUST identify its implementation, executor and scenario packages by ID, version and SHA-256, record the scenario version and canonical document SHA-256, and preserve any independent peer pin. Consumers MUST verify package and artifact bytes, scenario revisions, peer identity, check outcomes, cell membership and summary counts before use. Artifact paths MUST be public, relative, confined to their cell and free of traversal or aliases. Only accepted, comparable benchmark cells with complete passing non-diagnostic checks, verified proof and measured results MAY contribute samples or comparison entries. Missing, unavailable, unsupported, rejected and diagnostic evidence MUST remain explicit and MUST NOT contribute samples, zero substitutes or rankings.",
+      "x_coverage_expectations": {
+        "positive": "required",
+        "negative": "required",
+        "edge": "required",
+        "fuzz": "not_applicable"
+      },
+      "trace": {
+        "satisfied_by": [
+          "ARC-PL-REPORT"
+        ],
+        "verified_by": [
+          "VER-PL-REPORT-0001"
+        ]
+      }
     }
   ]
 }

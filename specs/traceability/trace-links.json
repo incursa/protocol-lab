@@ -902,6 +902,28 @@
       ]
     },
     {
+      "id": "REQ-PL-REPORT-0008",
+      "schemas": [
+        "schemas/public-report/v1/evidence-report-v1.schema.json",
+        "schemas/scenario.schema.json"
+      ],
+      "fixtures": [
+        "fixtures/public-contracts/public-reports/valid/minimal-evidence-report.json",
+        "fixtures/public-contracts/public-reports/valid/http3-status-evidence-report.json",
+        "fixtures/public-contracts/public-reports/valid/diagnostic-unsupported-evidence-report.json",
+        "fixtures/public-contracts/public-reports/valid/missing-evidence-report.json",
+        "fixtures/public-contracts/public-reports/invalid/evidence-report-missing-schema-version.json",
+        "fixtures/public-contracts/public-reports/negative-cases.json",
+        "fixtures/public-contracts/public-reports/artifacts/"
+      ],
+      "architecture": [
+        "specs/architecture/public-report/ARC-PL-REPORT.json"
+      ],
+      "verification": [
+        "specs/verification/public-report/VER-PL-REPORT-0001.json"
+      ]
+    },
+    {
       "id": "REQ-PL-TLSPERF-0001",
       "schemas": [
         "schemas/scenario/v2/scenario.schema.json"

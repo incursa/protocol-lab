@@ -16,20 +16,25 @@
     "REQ-PL-REPORT-0002",
     "REQ-PL-REPORT-0003",
     "REQ-PL-REPORT-0004",
-    "REQ-PL-REPORT-0005"
+    "REQ-PL-REPORT-0005",
+    "REQ-PL-REPORT-0008"
   ],
-  "verification_method": "Schema and documentation inspection.",
+  "verification_method": "Schema validation, fixture integrity checks, negative mutations and documentation inspection.",
   "preconditions": [
     "Public report schemas remain under schemas/public-report/v1/.",
     "Public report documentation is storage-neutral."
   ],
   "procedure": [
+    "Validate passing, unsupported and unavailable cells. Recompute package, scenario and artifact digests from public inputs and reconcile peer pins, proof, summaries and comparisons.",
+    "Reject malformed or mismatched identities, unsafe paths, omitted checks, altered results and diagnostic or missing data presented as samples.",
     "Confirm public report schemas exist.",
     "Confirm report documentation preserves public-safety and claim-boundary language.",
     "Confirm report SpecTrace artifacts do not define implementation-owned upload or runner workflows."
   ],
   "expected_result": "Public report contracts remain schema-backed, storage-neutral, and aligned with public safety requirements.",
   "evidence": [
+    "fixtures/public-contracts/public-reports/",
+    ".github/workflows/validate.yml",
     "schemas/public-report/v1/",
     "docs/reports/publication-bundle.md",
     "docs/reports/publication-handoff.md",

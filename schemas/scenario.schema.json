@@ -17,6 +17,8 @@
     "trafficShape",
     "validation"
   ],
+  "if": { "properties": { "id": { "enum": ["quic.transport.handshake-cold", "http3.core.status"] } } },
+  "then": { "required": ["version", "independentPeer"], "properties": { "version": { "pattern": "^[0-9]+[.][0-9]+$" } } },
   "properties": {
     "schemaVersion": {
       "type": "string",
@@ -26,6 +28,34 @@
       "type": "string",
       "description": "Stable dotted scenario ID (e.g., http1.core.plaintext)",
       "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$"
+    },
+    "independentPeer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "role",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]*(?![\\s\\S])"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+(?:[.][0-9]+)+(?:[-+][A-Za-z0-9.-]+)?(?![\\s\\S])"
+        },
+        "role": {
+          "const": "client"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "maxLength": 64
+        }
+      }
     },
     "title": {
       "type": "string",

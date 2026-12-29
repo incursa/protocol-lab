@@ -19,7 +19,8 @@
     "REQ-PL-REPORT-0004",
     "REQ-PL-REPORT-0005",
     "REQ-PL-REPORT-0006",
-    "REQ-PL-REPORT-0007"
+    "REQ-PL-REPORT-0007",
+    "REQ-PL-REPORT-0008"
   ],
   "design_summary": "Public report schemas define the semantic payload. Implementations produce and store report bundles outside this public repository while preserving public claim and provenance rules.",
   "key_components": [
@@ -31,6 +32,7 @@
   ],
   "data_and_state_considerations": "Report consumers should treat the schema-versioned evidence report as the semantic source. Derived indexes and storage-specific locations are consumer or implementation state.",
   "edge_cases_and_constraints": [
+    "Schema validation constrains cell states and paths. Content verification resolves package inputs, canonical scenarios and peer pins, recomputes artifact hashes and reconciles summaries and comparison references by unique cell key.",
     "Diagnostic reports remain diagnostic even when they are publicly visible.",
     "Unsupported and unavailable outcomes remain visible to readers.",
     "QUIC transport and HTTP/3 result lanes remain distinct."

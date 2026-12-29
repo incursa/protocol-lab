@@ -51,8 +51,13 @@ The public layer owns language-neutral definitions:
   contracts
 - contribution, security, and governance documents
 
+Repository automation is limited to governance and repository health. The
+[public boundary check](../../.github/check-public-boundary.ps1) scans tracked
+files for non-public repository references, local paths, private network
+addresses, and task tracker identifiers. It has no role in executing contracts.
+
 The public layer does not own local process execution, container execution,
-continuous-integration automation, load-generator wrappers, local benchmarking,
+implementation builds, load-generator wrappers, local benchmarking,
 retained run artifacts, package publication, object-store upload scripts, or a
 canonical runner implementation.
 
@@ -101,6 +106,7 @@ format, or storage implementation.
 ## Related Documents
 
 - [README](../../README.md)
+- [Cross-Repository Compatibility Baseline](cross-repository-compatibility-baseline.md)
 - [Package v2](../lab/package-v2.md)
 - [Run Plan v1](../lab/run-plan-v1.md)
 - [Test Case And Run Plan Model](../architecture/test-case-run-plan-model.md)

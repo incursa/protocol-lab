@@ -7,7 +7,7 @@
 
 ## Boundary Check
 
-- [ ] No executable source code, scripts, implementation build files, SDKs, generated code, or source projects added.
+- [ ] No executable source code, additional scripts, implementation build files, SDKs, generated code, or source projects added beyond the repository health check.
 - [ ] Any workflow changes are limited to public governance or repository-health validation.
 - [ ] Public docs remain language-neutral and do not present this repository as a runner or hosted lab.
 - [ ] Internal/private dependencies, paths, services, and credentials are absent.

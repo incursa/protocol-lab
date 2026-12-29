@@ -205,6 +205,7 @@ authoritative validation definition for this repository.
 For local review, keep at least the same checks green:
 
 ```shell
+pwsh -NoProfile -File .github/check-public-boundary.ps1
 git diff --check
 ```
 
@@ -257,8 +258,8 @@ SpecTrace artifacts and schemas remain authoritative.
   surfaces.
 - [`docs/contracts/coverage-matrix.md`](docs/contracts/coverage-matrix.md)
   indexes contract artifacts, schemas, and fixtures.
-- [`AGENTS.md`](AGENTS.md) gives Codex and other agent contributors safe
-  operating instructions for this spec-only repository.
+- [`AGENTS.md`](AGENTS.md) explains the repository boundaries and required
+  checks for contributors.
 - [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`SUPPORT.md`](SUPPORT.md),
   and [`.github/`](.github/) describe public governance and repository-health
   automation.

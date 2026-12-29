@@ -28,7 +28,8 @@ keep ProtocolLab language-neutral.
 ## What Not To Do
 
 - Do not add executable source code, scripts, generated code, build files, or
-  implementation automation to this repository.
+  implementation automation to this repository. The only script exception is
+  the [public boundary check](.github/check-public-boundary.ps1) for CI.
 - Do not add workflows except for public governance or repository-health
   validation.
 - Do not present this repository as the canonical runner, command-line tool,

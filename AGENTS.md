@@ -28,7 +28,8 @@ requirement that belongs in SpecTrace JSON.
   Python, PowerShell, Node, Go, or any specific runner as public contract
   requirements.
 - Workflows are allowed only for public governance and repository-health
-  validation.
+  validation. The only repo-local script exception is the
+  [public boundary check](.github/check-public-boundary.ps1).
 - JSON Schemas and OpenAPI/YAML define machine-readable public contracts.
 - Fixtures must remain declarative, language-neutral examples. They must not
   contain executable entrypoints, scripts, binaries, private paths, or runtime

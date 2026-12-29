@@ -54,13 +54,14 @@ Not in scope:
 
 ## Authority And Repository Boundaries
 
-| Repository | Authority in this program | Audit result | Mutation in this pass |
-| --- | --- | --- | --- |
-| `protocol-lab` | Public SpecTrace, schemas, scenarios, suites, profiles, fixtures, and catalogs | Primary authority | Yes, declarative contracts only |
-| `protocol-lab-components` | Versioned implementation, scenario, executor, and toolchain packages | Package claims and exact IDs audited | No |
-| `protocol-lab-internal` | Runner, selection, validation, benchmarking, evidence, and readiness | H1/H2/H3/QUIC and RFC 9220 routing audited | No |
-| `protocol-lab-site` | Public protocol and evidence presentation | Catalog vocabulary audited | No |
-| `quic-dotnet` | QUIC/HTTP3 implementation and RFC-owned implementation traceability | RFC 9220 and RFC 9250 implementation proof audited | No |
+| Public repository | Responsibility |
+| --- | --- |
+| [incursa/protocol-lab](https://github.com/incursa/protocol-lab) | Defines SpecTrace requirements, schemas, scenarios, suites, profiles, fixtures, and catalogs. |
+| [incursa/protocol-lab-components](https://github.com/incursa/protocol-lab-components) | Publishes versioned implementation, scenario, executor, and toolchain package declarations. |
+
+Use the [compatibility baseline](cross-repository-compatibility-baseline.md)
+to compare package claims and identifiers with public contracts. Execution,
+benchmarking, and presentation are outside the scope of this plan.
 
 ## Current-State Inventory
 
@@ -79,14 +80,12 @@ Not in scope:
 | WebSocket over HTTP/1.1 or HTTP/2 | no root binding-specific scenarios | no complete public package-backed lane found | missing before bootstrap |
 | TLS performance | no scenarios, suites, or profiles | TLS is used inside other lanes but has no independent public performance lane | missing before bootstrap |
 | gRPC over HTTP/2 | no scenarios, suites, or profiles | no complete public package-backed lane found | missing before bootstrap |
-| DoT, DoH2, DoH3, DoQ | no public ProtocolLab scenarios | `quic-dotnet` has RFC 9250 implementation requirements and tests, not ProtocolLab performance contracts | implementation-only for DoQ; otherwise missing |
+| DoT, DoH2, DoH3, DoQ | no public ProtocolLab scenarios | Implementation tests alone do not establish a public performance contract | implementation-only for DoQ; otherwise missing |
 | WebTransport | two public placeholders | no stable standards-based executable claim | intentionally deferred |
 | WebRTC, OHTTP, MQTT, AMQP, CoAP, database and media protocols | roadmap only or absent | not audited as immediate packages | intentionally deferred |
 
-Pre-existing package and runner claims are evidence inputs, not public support
-authority. In particular, `quic-dotnet` requirement IDs such as
-`REQ-QUIC-RFC9220-*` and `REQ-QUIC-RFC9250-*` remain owned by that implementation
-repository and are not copied here.
+Public support claims require evidence for the specific protocol lane.
+Implementation-specific RFC requirement IDs remain outside the public catalog.
 
 ## Existing IDs Deliberately Retained
 

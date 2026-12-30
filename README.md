@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/brand/protocol-lab-readme-header-white.svg">
-    <img src="./assets/brand/protocol-lab-readme-header.svg" width="430" alt="ProtocolLab">
+    <img src="./assets/brand/protocol-lab-readme-header.svg" width="430" alt="ProtocolLab by Incursa">
   </picture>
 </p>
 
@@ -278,8 +278,8 @@ Read [`CONTRIBUTING.md`](CONTRIBUTING.md),
 ## Brand Assets
 
 Finished ProtocolLab marks, lockups, repository artwork, favicons, and design
-tokens are under [`assets/brand/`](assets/brand/). Use the standard mark at
-64 px and above and the simplified `mark-small` variant at 48 px and below.
+tokens are under [`assets/brand/`](assets/brand/). Use the small River P mark from
+16 through 48 px and the standard mark above 48 px.
 The [branding package](docs/branding/README.md) records the approved identity,
 asset choices, and usage guidance.
 
@@ -291,6 +291,6 @@ open-source repository content. See
 ## License
 
 The repository's code and documentation are licensed under Apache-2.0. See
-[`LICENSE`](LICENSE). The ProtocolLab name, Measurement Gate logo and symbol,
+[`LICENSE`](LICENSE). The ProtocolLab name, River P logo and symbol,
 and files under [`assets/brand/`](assets/brand/) are separate proprietary
 brand assets and are not licensed under Apache-2.0.

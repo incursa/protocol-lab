@@ -15,11 +15,14 @@ $octet = '(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[0-9]{1,2})'
 $network = "(?:10\.$octet|172\.(?:1[6-9]|2[0-9]|3[01])|192\.168|100\.(?:6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7]))"
 $address = "(?<![\w.])$network\.$octet\.$octet(?!\w|\.\d)"
 
-function Get-BoundaryViolation([string] $line) {
+function Get-BoundaryViolation([string] $line, [string] $brandSvg = '') {
     foreach ($match in [regex]::Matches($line, '(?i)(?<![a-z0-9])(?<!--)protocol-lab-[a-z0-9_.-]+')) {
         $name = $match.Value.TrimEnd('.')
         if ($name -match '^protocol-lab-components(?:\.git)?$') { continue }
         $prefix = $line.Substring(0, $match.Index)
+        # Accessible SVG IDs use the export's own filename stem.
+        if ($brandSvg -and $name -in @("$brandSvg-title", "$brandSvg-desc") -and
+            $prefix -match '(?:\bid="|\baria-labelledby="(?:[\w-]+ )?)$') { continue }
         if ($prefix -match '(?:incursa/|github\.com[/:][\w.-]+/)$' -or
             $name -notmatch "^protocol-lab-($publicTerms)$") {
             return 'repository reference'
@@ -41,6 +44,14 @@ function Get-BoundaryViolation([string] $line) {
 }
 
 # Construct synthetic negative cases so the check can scan its own source.
+$stem = 'protocol-lab-' + 'mark-color'
+if ((Get-BoundaryViolation ('<svg aria-labelledby="' + $stem + '-title ' + $stem + '-desc">') $stem) -or
+    (Get-BoundaryViolation ('<title id="' + $stem + '-title">') $stem) -or
+    !(Get-BoundaryViolation ('<title id="' + $stem + '-title">')) -or
+    !(Get-BoundaryViolation ('<desc id="' + $stem + '-other">') $stem) -or
+    !(Get-BoundaryViolation ("incursa/$stem-title") $stem)) {
+    throw 'Unexpected boundary result for a brand SVG identifier.'
+}
 $unknown = 'protocol-lab-' + 'example'
 $rejected = @(
     $unknown, "https://github.com/incursa/$unknown.git", "incursa/$unknown"
@@ -83,10 +94,11 @@ foreach ($file in $files.Split("`0", [StringSplitOptions]::RemoveEmptyEntries)) 
         $lines = [IO.File]::ReadLines($item.FullName)
     }
     $number = 0
+    $brandSvg = if ($file -match '^assets/brand/[^/]+\.svg$') { $item.BaseName } else { '' }
     foreach ($line in $lines) {
         $number++
         if ($line.Contains("`0")) { break }
-        $violation = Get-BoundaryViolation $line
+        $violation = Get-BoundaryViolation $line $brandSvg
         if ($violation) {
             Write-Warning "${file}:${number} $violation"
             $failed = $true

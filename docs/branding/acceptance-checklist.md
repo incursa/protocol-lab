@@ -4,6 +4,8 @@ title: "ProtocolLab Brand Acceptance Checklist"
 
 # ProtocolLab Brand Acceptance Checklist
 
+> Historical design record. Follow the [River P brand guide](README.md) for current artwork and usage.
+
 Use this checklist before accepting a concept, merging exports, replacing site
 assets, or uploading a GitHub social preview.
 

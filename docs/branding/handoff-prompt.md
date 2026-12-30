@@ -4,6 +4,8 @@ title: "ProtocolLab Brand Production Handoff Prompt"
 
 # ProtocolLab Brand Production Handoff Prompt
 
+> Historical design record. Follow the [River P brand guide](README.md) for current artwork and usage.
+
 Copy the block below into a design task. Attach or link the Incursa UI Kit
 brand exports, the current ProtocolLab public-site screenshots, and the
 SpecTrace brand package as visual references.

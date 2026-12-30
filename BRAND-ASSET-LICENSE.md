@@ -2,7 +2,7 @@
 
 Copyright © 2026 Incursa. All rights reserved.
 
-The ProtocolLab name, Measurement Gate logo and symbol, product lockups,
+The ProtocolLab name, River P logo and symbol, product lockups,
 repository imagery, icons, and related brand compositions are proprietary
 brand assets. They are not offered under the Apache License 2.0 or another
 open-source content license unless a specific file says otherwise.

@@ -4,6 +4,8 @@ title: "ProtocolLab Brand Creative Brief"
 
 # ProtocolLab Brand Creative Brief
 
+> Historical design record. Follow the [River P brand guide](README.md) for current artwork and usage.
+
 ## Objective
 
 Create a recognizable, technically credible product identity for ProtocolLab

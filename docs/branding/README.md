@@ -1,111 +1,82 @@
 ---
-title: "ProtocolLab Brand Identity And Production Package"
+title: "ProtocolLab brand guide"
 ---
 
-# ProtocolLab Brand Identity And Production Package
+# ProtocolLab by Incursa
 
-This folder records the approved ProtocolLab identity and the brief that
-produced it. The Measurement Gate mark translates ProtocolLab's declared
-measurement boundaries and evidence-oriented product story into a distinct
-Incursa-family identity.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/brand/protocol-lab-readme-header-white.svg">
+  <img src="../../assets/brand/protocol-lab-readme-header.svg" width="430" alt="ProtocolLab by Incursa">
+</picture>
 
-The production exports live in [`assets/brand/`](../../assets/brand/). They do
-not change the public contract. The source brief, production specification,
-handoff prompt, and acceptance checklist remain here as design rationale and
-review guidance.
+River P is the ProtocolLab product mark. The open river comes from Incursa's
+Rio symbol. The dot marks the point of measurement. Keep Rio where it
+identifies Incursa itself. Write the product name as `ProtocolLab`.
 
-## Approved Production Assets
+The mark identifies the product. It makes no claim about a run, an
+implementation, or certification. See the [product boundaries](../protocol-lab/product-boundaries.md).
 
-Use the full Measurement Gate mark at 64 px and above. At 48 px and below,
-use a `mark-small` export; it intentionally removes the thin inset calibration
-line so the mark remains clear.
+## Choose the artwork
 
-| Need | Asset |
-| --- | --- |
-| Primary mark | [`protocol-lab-mark-color.svg`](../../assets/brand/protocol-lab-mark-color.svg) |
-| Small mark | [`protocol-lab-mark-small-color.svg`](../../assets/brand/protocol-lab-mark-small-color.svg) |
-| Horizontal identity | [`protocol-lab-logo-horizontal-color.svg`](../../assets/brand/protocol-lab-logo-horizontal-color.svg) |
-| Incursa-endorsed identity | [`protocol-lab-logo-endorsed-color.svg`](../../assets/brand/protocol-lab-logo-endorsed-color.svg) |
-| Repository header | [`protocol-lab-readme-header.svg`](../../assets/brand/protocol-lab-readme-header.svg) and its white variant |
-| Repository avatar | [`protocol-lab-github-avatar.png`](../../assets/brand/protocol-lab-github-avatar.png) |
-| Social card | [`protocol-lab-social-card.png`](../../assets/brand/protocol-lab-social-card.png) |
-| Browser assets | [`protocol-lab-favicon.svg`](../../assets/brand/protocol-lab-favicon.svg), `protocol-lab-favicon.ico`, and `protocol-lab-apple-touch-icon.png` |
-| Design tokens | [`protocol-lab-brand-tokens.json`](../../assets/brand/protocol-lab-brand-tokens.json) and its CSS equivalent |
+| Placement | Light surface | Lab Ink or Indigo |
+| --- | --- | --- |
+| First introduction, at least 220 px wide | [Endorsed logo](../../assets/brand/protocol-lab-logo-endorsed-color.svg) | [Reverse endorsement](../../assets/brand/protocol-lab-lockup-endorsed-reverse.svg) |
+| Incursa already identified, at least 140 px wide | [Horizontal logo](../../assets/brand/protocol-lab-logo-horizontal-color.svg) | [Reverse logo](../../assets/brand/protocol-lab-logo-horizontal-reverse.svg) |
+| Compact navigation or icons from 16 through 48 px | [Small mark](../../assets/brand/protocol-lab-mark-small-color.svg) | [Small reverse mark](../../assets/brand/protocol-lab-mark-small-reverse.svg) |
+| Icons above 48 px | [Standard mark](../../assets/brand/protocol-lab-mark-color.svg) | [Reverse mark](../../assets/brand/protocol-lab-mark-reverse.svg) |
+| Repository README | [Color header](../../assets/brand/protocol-lab-readme-header.svg) | [White header](../../assets/brand/protocol-lab-readme-header-white.svg) |
 
-Black and white variants sit beside the color files. Finished exports are
-governed by [`BRAND-ASSET-LICENSE.md`](../../BRAND-ASSET-LICENSE.md) and
-[`TRADEMARKS.md`](../../TRADEMARKS.md), not by Apache-2.0.
+Select artwork for the actual background. The color mark uses indigo
+`#2B2E69` and teal `#0F766E`. The reverse uses white and mint `#70DBB1`.
+Use the supplied black or white variants for single-color output. The
+[CSS](../../assets/brand/protocol-lab-brand-tokens.css) and
+[JSON](../../assets/brand/protocol-lab-brand-tokens.json) tokens include
+the palette and IBM Plex Sans and Mono font stacks.
 
-## Give These Files To The Producer
+Both sizes use the same three paths. Keep the dot, river and stem together.
+Leave at least a quarter of the visible P height clear on every side of the
+artwork, including the endorsement. Keep the transparent margins on icons.
+Never stretch, rotate, outline or add shadows to the artwork.
 
-1. [`creative-brief.md`](creative-brief.md) defines the audience, positioning,
-   brand architecture, recommended visual direction, palette, typography, and
-   exclusions.
-2. [`asset-production-spec.md`](asset-production-spec.md) defines the required
-   files, dimensions, variants, technical constraints, and handoff structure.
-3. [`handoff-prompt.md`](handoff-prompt.md) is a self-contained brief that can
-   be pasted into a design task or given to a human designer.
-4. [`acceptance-checklist.md`](acceptance-checklist.md) is the review and
-   release gate.
+## Place a logo
 
-The recommended sequence is concept approval, lockup approval, production
-exports, and then repository/site integration. Do not produce every raster
-variant before the core mark and wordmark have been approved.
+When the background follows the system theme, use a picture element.
+For a theme switch inside an application, select the file that matches the
+surface. Set one dimension so the artwork keeps its proportions.
 
-## Reference Findings
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="/assets/brand/protocol-lab-logo-horizontal-reverse.svg">
+  <img src="/assets/brand/protocol-lab-logo-horizontal-color.svg" width="179" alt="ProtocolLab">
+</picture>
+```
 
-The package is based on these observed surfaces:
+Use `alt="ProtocolLab by Incursa"` for the endorsed logo. Use `alt=""` for a
+mark beside the same visible name. The horizontal logo has a 358 × 64 canvas,
+the endorsement 358 × 88 and the README header 430 × 160.
 
-- Incursa presents itself as practical, evidence-oriented, and focused on
-  inspectable outputs rather than abstract platform claims. Its public site
-  describes Protocol Lab as evidence-driven technical work with repeatable
-  checks and public documentation.
-- The Incursa UI Kit establishes the corporate `n` symbol, indigo logo color,
-  IBM Plex Sans/Mono typography, restrained surfaces, compact data-oriented
-  layouts, and a complete light/dark token system.
-- ProtocolLab is an implementation-neutral public contract and evidence
-  surface. Its identity must communicate declared boundaries, measurement,
-  provenance, and honest comparability without implying certification or
-  benchmark authority. See the [overview](../overview.md) and
-  [product boundaries](../protocol-lab/product-boundaries.md).
-- The public site already has a useful product palette built around teal,
-  slate/ink, pale measurement surfaces, and dense evidence presentation.
-  Its current files named as ProtocolLab logo assets contain the Incursa
-  corporate mark and wordmark; treat those as placeholders, not a product logo
-  to refine.
-- The SpecTrace production package is the breadth precedent: distinct product
-  mark, horizontal color and white lockups, README headers, GitHub avatar,
-  favicon, social card, accessible SVG metadata, and an explicit brand-asset
-  license boundary.
+## Browsers and sharing
 
-## Brand Relationship
+- Use the [adaptive SVG](../../assets/brand/protocol-lab-favicon.svg) in browser tabs,
+  the [ICO](../../assets/brand/protocol-lab-favicon.ico) for 16, 32 and 48 px fallback,
+  and the [touch icon](../../assets/brand/protocol-lab-apple-touch-icon.png) for bookmarks.
+- Use the [512 px avatar](../../assets/brand/protocol-lab-github-avatar.png) for a square crop.
+- Use the [1280 × 640 repository preview](../../assets/brand/protocol-lab-github-social-preview.png)
+  for GitHub and the [1200 × 630 social card](../../assets/brand/protocol-lab-social-card.png)
+  for Open Graph.
 
-ProtocolLab should look like an Incursa product without looking like the
-Incursa company logo or the SpecTrace product.
+Check desktop and mobile layouts, both themes, and the smallest displayed
+icon. Confirm that the linked assets load, the mark stays legible and the
+product name is announced once.
 
-- Product name and wordmark: `ProtocolLab`.
-- Corporate endorsement: `by Incursa` or a separately approved Incursa
-  endorsement lockup.
-- Shared family traits: precision, restrained geometry, IBM Plex typography,
-  strong dark/light behavior, and evidence-oriented composition.
-- Product distinction: teal-led color, a measurement-gate symbol, and
-  protocol-lane imagery.
+## Rights and history
 
-Use `Protocol Lab` only as a human-readable navigation label on an Incursa
-corporate surface that already uses that spelling. Do not mix `Protocol Lab`
-and `ProtocolLab` inside one asset. The formal product lockup is
-`ProtocolLab`.
+The [brand license](../../BRAND-ASSET-LICENSE.md) and
+[trademark notice](../../TRADEMARKS.md) govern the official artwork.
+The code and documentation retain their Apache-2.0 license.
 
-## Production Status
-
-The project owner approved the Measurement Gate concept and authorized public
-repository integration on 2026-07-11. The repository uses the same
-conservative licensing boundary as SpecTrace: code and documentation remain
-Apache-2.0, while official ProtocolLab name and logo assets are governed by
-separate brand terms. This records the repository policy; it is not a claim of
-trademark registration or legal clearance.
-
-The Incursa corporate site is the public organization-positioning reference:
-[incursa.com](https://incursa.com/). The UI Kit remains the source for Incursa
-visual-family details, and this repository remains the source for ProtocolLab
-product claims.
+The earlier Measurement Gate concept received approval for public repository
+integration on 2026-07-11. Its [brief](creative-brief.md),
+[production specification](asset-production-spec.md), [handoff](handoff-prompt.md)
+and [checklist](acceptance-checklist.md) are historical records. Use the
+River P guidance above for all new placements.

@@ -41,7 +41,7 @@ directly.
 ## Project Direction
 
 - [`branding/README.md`](branding/README.md) - approved identity, production
-  assets, usage guidance, source brief, and acceptance record
+  assets, usage guidance, and historical design records
 - [`protocol-lab/product-boundaries.md`](protocol-lab/product-boundaries.md) -
   public contract layer versus implementation layer
 - [`protocol-lab/vision.md`](protocol-lab/vision.md) - project purpose and

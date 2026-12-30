@@ -1,6 +1,6 @@
 # Trademarks
 
-ProtocolLab and its Measurement Gate logo and symbol are trademarks or claimed
+ProtocolLab and its River P logo and symbol are trademarks or claimed
 trademarks of Incursa.
 
 The Apache License 2.0 applied to this repository's software and documentation

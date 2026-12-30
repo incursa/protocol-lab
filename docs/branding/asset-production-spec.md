@@ -4,6 +4,8 @@ title: "ProtocolLab Brand Asset Production Specification"
 
 # ProtocolLab Brand Asset Production Specification
 
+> Historical design record. Follow the [River P brand guide](README.md) for current artwork and usage.
+
 ## Delivery Model
 
 Work in three checkpoints:

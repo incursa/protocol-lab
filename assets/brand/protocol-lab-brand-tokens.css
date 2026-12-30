@@ -9,7 +9,11 @@
   --protocol-lab-black: #000000;
   --protocol-lab-slate: #52606D;
   --protocol-lab-canvas: #F7FAF9;
+  --protocol-lab-rio-ink: #191C2B;
+  --protocol-lab-rio-mint: #70DBB1;
+  --protocol-lab-rio-tint: #F1F2FC;
+  --protocol-lab-social-tint: #A6ECCF;
+  --protocol-lab-social-indigo: #3C437B;
   --protocol-lab-font-sans: "IBM Plex Sans", sans-serif;
-
   --protocol-lab-font-mono: "IBM Plex Mono", monospace;
 }

@@ -90,7 +90,7 @@ Primary contract surfaces include:
 - Adapter Contract v1 under [`schemas/adapter/v1/`](schemas/adapter/v1/)
 - Test Executor Contract v1 under
   [`schemas/test-executor/v1/`](schemas/test-executor/v1/)
-- Package v2 schemas under [`schemas/package/v2/`](schemas/package/v2/)
+- Package [v2](schemas/package/v2/) and [v3](schemas/package/v3/) schemas
 - Run Plan v1 under [`schemas/run-plan/v1/`](schemas/run-plan/v1/)
 - Measurement and telemetry contracts under
   [`schemas/measurement/v1/`](schemas/measurement/v1/)
@@ -109,7 +109,7 @@ source of truth for these contracts.
 ProtocolLab versioning is surface-specific:
 
 - schema directories encode contract versions such as Adapter Contract v1,
-  Test Executor Contract v1, Package v2, Run Plan v1, and Public Report v1
+  Test Executor Contract v1, Package v2 and v3, Run Plan v1, and Public Report v1
 - compatibility changes must update the matching SpecTrace artifacts,
   schemas, fixtures, and coverage matrix together
 - this repository does not publish binaries, SDKs, or hosted services
@@ -235,8 +235,8 @@ SpecTrace artifacts and schemas remain authoritative.
 - [`docs/terminology-and-policies.md`](docs/terminology-and-policies.md)
   defines shared terminology, versioning, compatibility, fixture, schema, and
   SpecTrace usage policies.
-- [`docs/lab/package-v2.md`](docs/lab/package-v2.md) describes the package
-  contract.
+- [Package v2](docs/lab/package-v2.md) describes networking packages.
+  [Package v3](docs/lab/package-v3.md) adds explicit experiment domains.
 - Third-party package consumers can use the companion
   [`protocol-lab-components consumer guide`](https://github.com/incursa/protocol-lab-components/blob/main/docs/third-party-package-consumption.md)
   for package verification, provenance, and immutable run-plan pinning.

@@ -95,7 +95,10 @@ jobs:
               "protocol-lab.load-profile.v1": load_json(root / "schemas" / "load-profile" / "load-profile.schema.json"),
               "protocol-lab.load-profile.v2": load_json(root / "schemas" / "load-profile" / "v2" / "load-profile.schema.json"),
           }
-          package_schema = load_json(root / "schemas" / "package" / "v2" / "package.schema.json")
+          package_schemas = {
+              "protocol-lab-package-v2": load_json(root / "schemas" / "package" / "v2" / "package.schema.json"),
+              "protocol-lab-package-v3": load_json(root / "schemas" / "package" / "v3" / "package.schema.json"),
+          }
           run_plan_schemas = {
               "protocol-lab-run-plan-v1": load_json(root / "schemas" / "run-plan" / "v1" / "run-plan.schema.json"),
               "protocol-lab-run-plan-v2": load_json(root / "schemas" / "run-plan" / "v2" / "run-plan.schema.json"),
@@ -141,7 +144,10 @@ jobs:
               version: Draft202012Validator(schema, registry=schema_registry)
               for version, schema in load_profile_schemas.items()
           }
-          package_validator = Draft202012Validator(package_schema)
+          package_validators = {}
+          for version, schema in package_schemas.items():
+              Draft202012Validator.check_schema(schema)
+              package_validators[version] = Draft202012Validator(schema)
           run_plan_validators = {version: Draft202012Validator(schema) for version, schema in run_plan_schemas.items()}
           prepare_registry = schema_registry.with_resource(
               "https://schemas.incursa.com/protocol-lab/test-executor/v1/common.schema.json",
@@ -920,17 +926,24 @@ jobs:
                   continue
               if "suites" not in suite_path.parts:
                   continue
+              package_name = suite_path.relative_to(root / "fixtures" / "public-contracts" / "packages").parts[0]
+              package_root = root / "fixtures" / "public-contracts" / "packages" / package_name
+              package = json_docs.get(package_root / "protocol-lab-package.json", {})
+              if package.get("schemaVersion") == "protocol-lab-package-v3" and package.get("domain") != "networking":
+                  continue  # Network suite and scenario schemas require a protocol.
+              if package.get("schemaVersion") == "protocol-lab-package-v3":
+                  data = {k: v for k, v in data.items() if k != "domain"}
               for error in suite_validator.iter_errors(data):
                   errors.append(f"{rel(suite_path)}: package suite schema: {error.message}")
               if data.get("loadProfileId") and data.get("loadProfileId") not in load_profile_ids:
                   errors.append(f"{rel(suite_path)}: package suite loadProfileId {data.get('loadProfileId')} does not resolve")
-              package_name = suite_path.relative_to(root / "fixtures" / "public-contracts" / "packages").parts[0]
-              package_root = root / "fixtures" / "public-contracts" / "packages" / package_name
               local_scenarios = {}
               for scenario_path in sorted((package_root / "scenarios").rglob("*.yaml")):
                   scenario_data = yaml_docs.get(scenario_path)
                   if isinstance(scenario_data, dict) and scenario_data.get("id"):
                       local_scenarios[scenario_data["id"]] = scenario_path
+                      if package.get("schemaVersion") == "protocol-lab-package-v3":
+                          scenario_data = {k: v for k, v in scenario_data.items() if k != "domain"}
                       validator = validator_for(scenario_data, scenario_validators, scenario_path, "package scenario")
                       if validator:
                           for error in validator.iter_errors(scenario_data):
@@ -946,23 +959,128 @@ jobs:
                   if data.get("protocol") != scenario_protocol:
                       errors.append(f"{rel(suite_path)}: package suite protocol {data.get('protocol')} mismatches {scenario_id} protocol {scenario_protocol}")
 
+          def classic_dns_transports(entry):
+              if not (entry.get("schemaVersion") == "2.0" and entry.get("kind") == "diagnostic"
+                      and entry.get("family") == "dns" and entry.get("protocol") == "dns"):
+                  return None
+              dns = entry.get("dns")
+              if not isinstance(dns, dict) or not isinstance(dns.get("transport"), str):
+                  return None
+              return {"udp": {"dns-udp"}, "tcp": {"dns-tcp"}, "udp-tcp": {"dns-udp", "dns-tcp"}}.get(dns.get("transport"))
+
+          def package_protocol_matches(manifest, entry, protocols, suite_members=None):
+              if entry.get("protocol") in protocols:
+                  return True
+              if manifest.get("domain", "networking") != "networking" or manifest["kind"] != "scenario-pack":
+                  return False
+              if suite_members is None:
+                  expected = classic_dns_transports(entry)
+              else:
+                  members = entry.get("scenarios")
+                  if not (entry.get("protocol") == "dns" and entry.get("purpose") == "diagnostic"
+                          and entry.get("resultKind") == "diagnostic" and isinstance(members, list) and members):
+                      return False
+                  expected = set()
+                  for member in members:
+                      if not isinstance(member, str):
+                          return False
+                      transports = classic_dns_transports(suite_members.get(member, {}))
+                      if not transports:
+                          return False
+                      expected.update(transports)
+              return expected is not None and len(protocols) == len(expected) and set(protocols) == expected
+
+          def package_entry_issues(folder, manifest):
+              groups = {
+                  "implementations": ("providedImplementations", "implementationId"),
+                  "test-executors": ("providedTestExecutors", "testExecutorId"),
+                  "scenarios": ("providedScenarios", "scenarioId"),
+                  "suites": ("providedSuites", "suiteId"),
+              }
+              domain = manifest["domain"]
+              providers = {}
+              for kind, (group, field) in groups.items():
+                  for provider in manifest.get(group, []):
+                      key = (kind, provider[field])
+                      if key in providers:
+                          yield "duplicate provider"
+                      providers[key] = provider
+
+              for path in manifest["entryManifests"]:
+                  kind = path.split("/")[0]
+                  if manifest["kind"] == "toolchain" or kind == "specifications":
+                      continue
+                  entry = yaml_docs.get(folder / path)
+                  if not isinstance(entry, dict):
+                      yield "missing component"
+                      continue
+                  if kind == "suites":
+                      members = entry.get("scenarios")
+                      if not isinstance(members, list) or not all(isinstance(s, str) and s for s in members):
+                          yield "suite scenarios"
+                  if entry.get("domain", "networking") != domain:
+                      yield "entry domain"
+                  identity = entry
+                  if kind == "test-executors" and "executorIdentity" in entry:
+                      if "id" in entry or not isinstance(entry["executorIdentity"], dict):
+                          yield "executor identity"
+                          continue
+                      identity = entry["executorIdentity"]
+                  provider = providers.pop((kind, identity.get("id")), None)
+                  if provider is None:
+                      yield "entry identity"
+                      continue
+                  protocols = provider.get("protocols", [])
+                  supported = entry.get("supportedProtocolFamilies" if kind == "test-executors" else "supportedProtocols")
+                  if supported and (not protocols or not set(protocols).issubset(supported)):
+                      yield "unsupported protocols"
+                  # Networking packs resolve their complete scenario inventory below.
+                  if ("protocol" in entry and entry["protocol"] not in protocols
+                          and not (manifest["kind"] == "scenario-pack" and domain == "networking")):
+                      yield "entry protocol"
+              if providers:
+                  yield "unmatched providers"
+
           package_index = {}
           package_fixture_root = root / "fixtures" / "public-contracts" / "packages"
-          for manifest_path in sorted(package_fixture_root.rglob("protocol-lab-package.json")):
-              manifest = json_docs.get(manifest_path) or load_json(manifest_path)
+          for manifest_path, manifest in json_docs.items():
+              if manifest_path.name != "protocol-lab-package.json" or not manifest_path.is_relative_to(package_fixture_root):
+                  continue
               package_key = (manifest.get("packageId"), manifest.get("packageVersion"))
+              if package_key in package_index:
+                  errors.append(f"{rel(manifest_path)}: duplicate package identity {package_key}")
               package_index[package_key] = manifest_path
               for entry in manifest.get("entryManifests", []):
                   if not (manifest_path.parent / entry).exists():
                       errors.append(f"{rel(manifest_path)}: missing entryManifests path {entry}")
 
-              if manifest_path.is_relative_to(package_fixture_root / "invalid"):
-                  continue
-
-              for error in package_validator.iter_errors(manifest):
-                  errors.append(f"{rel(manifest_path)}: package schema: {error.message}")
-
               package_root = manifest_path.parent
+              version = manifest.get("schemaVersion")
+              validator = package_validators.get(version)
+              if validator is None:
+                  errors.append(f"{rel(manifest_path)}: unknown package schemaVersion {version}")
+                  continue
+              invalid = manifest_path.is_relative_to(package_fixture_root / "invalid")
+              if package_root.name.startswith("v3-") and version != "protocol-lab-package-v3":
+                  errors.append(f"{rel(manifest_path)}: expected a v3 fixture")
+              if invalid and version == "protocol-lab-package-v2":
+                  continue  # Legacy negative fixtures include semantic failures outside the schema.
+              if version == "protocol-lab-package-v2" and validator.is_valid(dict(manifest, domain="networking")):
+                  errors.append(f"{rel(manifest_path)}: v2 must reject a domain field")
+              issues = [error.message for error in validator.iter_errors(manifest)]
+              if version == "protocol-lab-package-v3":
+                  if not issues:
+                      issues = list(package_entry_issues(package_root, manifest))
+                  if invalid:
+                      if package_root.name in {"v3-domain-mismatch", "v3-entry-missing-domain"}:
+                          if issues != ["entry domain"]:
+                              errors.append(f"{rel(manifest_path)}: expected only an entry domain failure, got {issues}")
+                      elif validator.is_valid(manifest):
+                          errors.append(f"{rel(manifest_path)}: expected a schema failure")
+                      continue
+              if issues:
+                  errors.append(f"{rel(manifest_path)}: invalid package: {issues}")
+                  continue
               local_scenarios = {}
               for scenario_path in sorted((package_root / "scenarios").rglob("*.yaml")):
                   scenario_data = yaml_docs.get(scenario_path)
@@ -1040,15 +1158,18 @@ jobs:
               provided_scenario_ids = {entry.get("scenarioId") for entry in manifest.get("providedScenarios", [])}
               if provided_scenario_ids and provided_scenario_ids != set(local_scenarios):
                   errors.append(f"{rel(manifest_path)}: providedScenarios do not match package-local scenario manifests")
+              listed = {package_root / name for name in manifest["entryManifests"]}
+              suite_members = {key: yaml_docs[path] for key, path in local_scenarios.items()
+                               if key in provided_scenario_ids and path in listed}
               for entry in manifest.get("providedScenarios", []):
                   scenario_id = entry.get("scenarioId")
                   scenario_path = local_scenarios.get(scenario_id)
                   if not scenario_path:
                       errors.append(f"{rel(manifest_path)}: provided scenario {scenario_id} has no package-local scenario manifest")
                       continue
-                  scenario_protocol = yaml_docs[scenario_path].get("protocol")
-                  if scenario_protocol not in (entry.get("protocols") or []):
-                      errors.append(f"{rel(manifest_path)}: provided scenario {scenario_id} protocols do not include {scenario_protocol}")
+                  if manifest.get("domain", "networking") == "networking" and not package_protocol_matches(
+                          manifest, yaml_docs[scenario_path], entry.get("protocols") or []):
+                      errors.append(f"{rel(manifest_path)}: incompatible scenario protocols for {scenario_id}")
 
               provided_suite_ids = {entry.get("suiteId") for entry in manifest.get("providedSuites", [])}
               if provided_suite_ids and provided_suite_ids != set(local_suites):
@@ -1059,9 +1180,39 @@ jobs:
                   if not suite_path:
                       errors.append(f"{rel(manifest_path)}: provided suite {suite_id} has no package-local suite manifest")
                       continue
-                  suite_protocol = yaml_docs[suite_path].get("protocol")
-                  if suite_protocol not in (entry.get("protocols") or []):
-                      errors.append(f"{rel(manifest_path)}: provided suite {suite_id} protocols do not include {suite_protocol}")
+                  if manifest.get("domain", "networking") == "networking" and not package_protocol_matches(
+                          manifest, yaml_docs[suite_path], entry.get("protocols") or [], suite_members):
+                      errors.append(f"{rel(manifest_path)}: incompatible suite protocols for {suite_id}")
+
+          # Replay the same component bytes under both networking manifest versions.
+          dns_folder = package_fixture_root / "classic-dns-pack"
+          dns_pack = json_docs[dns_folder / "protocol-lab-package.json"]
+          dns_entries = [yaml_docs[dns_folder / path] for path in dns_pack["entryManifests"]]
+          dns_suite = next(e for e in dns_entries if "scenarios" in e)
+          dns_scenarios = {e["dns"]["transport"]: e for e in dns_entries if "dns" in e}
+          dns_cases = json_docs[package_fixture_root / "classic-dns-protocol-cases.json"]["cases"]
+          if not dns_cases:
+              errors.append("Missing classic DNS binding cases")
+          for version, validator in package_validators.items():
+              pack = dns_pack if version == "protocol-lab-package-v2" else dict(dns_pack, schemaVersion=version, domain="networking")
+              if not validator.is_valid(pack) or ("domain" in pack and list(package_entry_issues(dns_folder, pack))):
+                  errors.append(f"{version}: invalid classic DNS fixture")
+              for index, case in enumerate(dns_cases):
+                  target = case["target"]
+                  entry = dict(dns_suite if target == "suite" else dns_scenarios[target], **case.get("override", {}))
+                  members = None
+                  if target == "suite":
+                      members = {e["id"]: e for e in dns_scenarios.values()}
+                      if "members" in case:
+                          members["secure"] = dict(dns_scenarios["udp"], id="secure", family="dns.secure")
+                          entry["scenarios"] = [dns_scenarios[s]["id"] if s in dns_scenarios else s for s in case["members"]]
+                  protocols = case["protocols"]
+                  if package_protocol_matches(pack, entry, protocols, members) != case["valid"]:
+                      errors.append(f"{version}: classic DNS binding case {index} failed")
+                  if "dns" not in protocols:
+                      for other in (dict(pack, domain="other"), dict(pack, kind="implementation")):
+                          if package_protocol_matches(other, entry, protocols, members):
+                              errors.append(f"{version}: classic DNS binding escaped its scope in case {index}")
 
           invalid_run_plan_root = root / "fixtures" / "public-contracts" / "run-plans" / "invalid"
           for run_plan_path, run_plan in json_docs.items():

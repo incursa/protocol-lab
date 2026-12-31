@@ -1,0 +1,46 @@
+{
+  "$schema": "https://github.com/incursa/spec-trace/raw/refs/heads/main/model/model.schema.json",
+  "artifact_id": "VER-PL-LABPKG3-0001",
+  "artifact_type": "verification",
+  "title": "Component package domain verification",
+  "domain": "protocol-lab",
+  "status": "passed",
+  "owner": "protocol-lab-maintainers",
+  "related_artifacts": [
+    "SPEC-PL-LABPKG3",
+    "ARC-PL-LABPKG3",
+    "WI-PL-LABPKG3-0001"
+  ],
+  "scope": "Public manifest schema and package fixtures. Transport implementations, scheduling and execution require separate verification.",
+  "verifies": [
+    "REQ-PL-LABPKG3-0001",
+    "REQ-PL-LABPKG3-0002",
+    "REQ-PL-LABPKG3-0003",
+    "REQ-PL-LABPKG3-0004",
+    "REQ-PL-LABPKG3-0005",
+    "REQ-PL-LABPKG3-0006"
+  ],
+  "verification_method": "Schema validation, fixture comparisons and contract review.",
+  "preconditions": [
+    "Use the unmodified v2 schema for v2 fixtures."
+  ],
+  "procedure": [
+    "Validate both schemas and all positive package fixtures. Reject unknown versions and domain-bearing v2 manifests.",
+    "Reject v3 examples with missing or malformed domains, missing toolchain requirements or missing or empty networking protocols.",
+    "Confirm omitted and empty protocols work outside networking. Check entry identity and exact domain agreement. Reject a missing non-network domain and a case-only mismatch independently of root validation.",
+    "Review the selection rules against the sorting and networking fixtures. Confirm the contract keeps native pins independent of wrappers and domains and does not infer support from a match.",
+    "Check the classic DNS package under v2 and v3, including a suite listed before its members. Reject wrong, duplicate or partial bindings, non-diagnostic or secure variants and unresolved members. Confirm literal matches still work.",
+    "Run repository health, trace path and public boundary checks."
+  ],
+  "expected_result": "Each positive fixture satisfies its own contract, each negative v3 fixture fails at the intended layer and v2 pins remain unchanged.",
+  "status_summary": "Repository health checks validate the schema and declarative fixtures, including distinct root and entry failures. The selection and transport boundaries are verified by contract review only.",
+  "evidence": [
+    "schemas/package/v3/package.schema.json",
+    "fixtures/public-contracts/packages/",
+    "docs/lab/package-v3.md",
+    ".github/workflows/validate.yml",
+    "specs/traceability/trace-links.json",
+    "fixtures/public-contracts/packages/classic-dns-pack/",
+    "fixtures/public-contracts/packages/classic-dns-protocol-cases.json"
+  ]
+}

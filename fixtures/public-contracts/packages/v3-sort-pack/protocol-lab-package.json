@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "protocol-lab-package-v3",
+  "domain": "algorithms.sorting",
+  "packageId": "fixture.v3-sort-pack",
+  "packageVersion": "1.0.0",
+  "kind": "scenario-pack",
+  "entryManifests": [
+    "scenarios/order.yaml",
+    "suites/smoke.yaml"
+  ],
+  "providedScenarios": [
+    {
+      "scenarioId": "sorting.order"
+    }
+  ],
+  "providedSuites": [
+    {
+      "suiteId": "sorting.smoke",
+      "protocols": [],
+      "testExecutors": [
+        "sorting.executor"
+      ]
+    }
+  ]
+}

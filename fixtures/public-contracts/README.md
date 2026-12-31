@@ -16,6 +16,11 @@ layout:
 - neutral toolchain metadata
 - invalid package metadata that must fail admission
 
+The [v3 package examples](../../docs/lab/package-v3.md) cover an explicit
+networking domain and a sorting experiment. The v3 cases in
+[`packages/invalid/`](packages/invalid/) distinguish root schema errors from
+missing or mismatched entry domains.
+
 The fixture package directories intentionally contain metadata and contract
 documents only. They do not declare executable entrypoints, local launch
 commands, runtime prerequisites, generated SDKs, or implementation-owned

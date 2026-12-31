@@ -3,6 +3,7 @@
   "traceModel": "SpecTrace",
   "canonicalArtifacts": [
     "specs/requirements/SPEC-PL-PUBLIC-CONTRACTS.json",
+    "specs/requirements/SPEC-PL-LAB-PACKAGE-V3.json",
     "specs/requirements/SPEC-PL-CORE-CONTRACTS.json",
     "specs/requirements/SPEC-PL-LAB-PACKAGE-V2.json",
     "specs/requirements/SPEC-PL-MEASUREMENT-TELEMETRY.json",
@@ -15,6 +16,7 @@
     "specs/requirements/SPEC-PL-WEBSOCKET-PERFORMANCE.json",
     "specs/requirements/SPEC-PL-WEBTRANSPORT-PERFORMANCE.json",
     "specs/architecture/ARC-PL-PUBLIC-CONTRACTS.json",
+    "specs/architecture/ARC-PL-LAB-PACKAGE-V3.json",
     "specs/architecture/ARC-PL-CORE-CONTRACTS.json",
     "specs/architecture/ARC-PL-MEASUREMENT-TELEMETRY.json",
     "specs/architecture/public-report/ARC-PL-REPORT.json",
@@ -25,9 +27,11 @@
     "specs/architecture/ARC-PL-WEBSOCKET-PERFORMANCE.json",
     "specs/architecture/ARC-PL-WEBTRANSPORT-PERFORMANCE.json",
     "specs/work-items/WI-PL-PUBLIC-REPOSITION-0001.json",
+    "specs/work-items/WI-PL-LAB-PACKAGE-V3-0001.json",
     "specs/work-items/WI-PL-SPECIFICATION-COVERAGE-0001.json",
     "specs/work-items/WI-PL-SECDNS-PORTABILITY-0001.json",
     "specs/verification/VER-PL-PUBLIC-REPOSITION-0001.json",
+    "specs/verification/VER-PL-LAB-PACKAGE-V3-0001.json",
     "specs/verification/VER-PL-CONTRACT-COVERAGE-0001.json",
     "specs/verification/VER-PL-MEASUREMENT-CONTRACT-0001.json",
     "specs/verification/public-report/VER-PL-REPORT-0001.json",
@@ -41,6 +45,119 @@
     "specs/verification/VER-PL-WEBTRANSPORT-PERFORMANCE-0001.json"
   ],
   "requirements": [
+    {
+      "id": "REQ-PL-LABPKG3-0001",
+      "schemas": [
+        "schemas/package/v2/package.schema.json",
+        "schemas/package/v3/package.schema.json"
+      ],
+      "fixtures": [
+        "fixtures/public-contracts/packages/neutral-toolchain/protocol-lab-package.json",
+        "fixtures/public-contracts/packages/v3-sort-toolchain/protocol-lab-package.json",
+        "fixtures/public-contracts/packages/invalid/v3-missing-domain/protocol-lab-package.json",
+        "fixtures/public-contracts/packages/invalid/v3-malformed-domain/protocol-lab-package.json"
+      ],
+      "architecture": [
+        "specs/architecture/ARC-PL-LAB-PACKAGE-V3.json"
+      ],
+      "verification": [
+        "specs/verification/VER-PL-LAB-PACKAGE-V3-0001.json"
+      ]
+    },
+    {
+      "id": "REQ-PL-LABPKG3-0002",
+      "schemas": [
+        "schemas/package/v3/package.schema.json"
+      ],
+      "fixtures": [
+        "fixtures/public-contracts/packages/v3-sort-implementation/protocol-lab-package.json",
+        "fixtures/public-contracts/packages/v3-sort-executor/protocol-lab-package.json",
+        "fixtures/public-contracts/packages/v3-sort-pack/protocol-lab-package.json",
+        "fixtures/public-contracts/packages/v3-sort-toolchain/protocol-lab-package.json",
+        "fixtures/public-contracts/packages/invalid/v3-missing-dependencies/protocol-lab-package.json"
+      ],
+      "architecture": [
+        "specs/architecture/ARC-PL-LAB-PACKAGE-V3.json"
+      ],
+      "verification": [
+        "specs/verification/VER-PL-LAB-PACKAGE-V3-0001.json"
+      ]
+    },
+    {
+      "id": "REQ-PL-LABPKG3-0003",
+      "schemas": [
+        "schemas/package/v3/package.schema.json"
+      ],
+      "fixtures": [
+        "fixtures/public-contracts/packages/v3-sort-pack/protocol-lab-package.json",
+        "fixtures/public-contracts/packages/v3-network-executor/protocol-lab-package.json",
+        "fixtures/public-contracts/packages/invalid/v3-domain-mismatch/protocol-lab-package.json",
+        "fixtures/public-contracts/packages/invalid/v3-entry-missing-domain/protocol-lab-package.json"
+      ],
+      "architecture": [
+        "specs/architecture/ARC-PL-LAB-PACKAGE-V3.json"
+      ],
+      "verification": [
+        "specs/verification/VER-PL-LAB-PACKAGE-V3-0001.json"
+      ]
+    },
+    {
+      "id": "REQ-PL-LABPKG3-0004",
+      "schemas": [
+        "schemas/package/v3/package.schema.json"
+      ],
+      "fixtures": [
+        "fixtures/public-contracts/packages/v3-network-executor/protocol-lab-package.json",
+        "fixtures/public-contracts/packages/v3-sort-implementation/protocol-lab-package.json",
+        "fixtures/public-contracts/packages/v3-sort-executor/protocol-lab-package.json",
+        "fixtures/public-contracts/packages/invalid/v3-network-empty-protocols/protocol-lab-package.json",
+        "fixtures/public-contracts/packages/invalid/v3-network-missing-protocols/protocol-lab-package.json"
+      ],
+      "architecture": [
+        "specs/architecture/ARC-PL-LAB-PACKAGE-V3.json"
+      ],
+      "verification": [
+        "specs/verification/VER-PL-LAB-PACKAGE-V3-0001.json"
+      ]
+    },
+    {
+      "id": "REQ-PL-LABPKG3-0005",
+      "schemas": [
+        "schemas/package/v2/package.schema.json",
+        "schemas/package/v3/package.schema.json"
+      ],
+      "fixtures": [
+        "fixtures/public-contracts/packages/neutral-scenario-pack/protocol-lab-package.json",
+        "fixtures/public-contracts/packages/v3-network-executor/protocol-lab-package.json",
+        "fixtures/public-contracts/packages/v3-sort-pack/protocol-lab-package.json",
+        "fixtures/public-contracts/packages/v3-sort-executor/protocol-lab-package.json"
+      ],
+      "architecture": [
+        "specs/architecture/ARC-PL-LAB-PACKAGE-V3.json"
+      ],
+      "verification": [
+        "specs/verification/VER-PL-LAB-PACKAGE-V3-0001.json"
+      ]
+    },
+    {
+      "id": "REQ-PL-LABPKG3-0006",
+      "schemas": [
+        "schemas/package/v2/package.schema.json",
+        "schemas/package/v3/package.schema.json",
+        "schemas/scenario/v2/scenario.schema.json",
+        "schemas/suite/v1/suite.schema.json"
+      ],
+      "fixtures": [
+        "fixtures/public-contracts/packages/classic-dns-pack/protocol-lab-package.json",
+        "fixtures/public-contracts/packages/classic-dns-protocol-cases.json"
+      ],
+      "architecture": [
+        "specs/architecture/ARC-PL-LAB-PACKAGE-V3.json"
+      ],
+      "verification": [
+        "specs/verification/VER-PL-LAB-PACKAGE-V3-0001.json"
+      ]
+    },
     {
       "id": "REQ-PL-PUBLIC-0001",
       "schemas": [

@@ -1,0 +1,4 @@
+id: sorting.smoke
+version: '1'
+domain: algorithms.sorting
+scenarios: [sorting.order]

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "protocol-lab-package-v3",
+  "domain": "networking",
+  "packageId": "fixture.v3-network-missing-protocols",
+  "packageVersion": "1.0.0",
+  "kind": "test-executor",
+  "entryManifests": [
+    "test-executors/echo.yaml"
+  ],
+  "providedTestExecutors": [
+    {
+      "testExecutorId": "fixture.echo",
+      "scenarios": [
+        "fixture.public.http3-echo"
+      ]
+    }
+  ]
+}

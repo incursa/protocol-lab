@@ -21,7 +21,7 @@ in implementation repositories.
 
 - Adapter Contract v1
 - Test Executor Contract v1
-- Package v2
+- Package v2 networking compatibility and [v3 experiment domains](../lab/package-v3.md)
 - Run Plan v1
 - Scenario and suite model
 - Measurement and artifact contracts

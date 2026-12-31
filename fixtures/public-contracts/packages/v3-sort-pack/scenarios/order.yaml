@@ -1,0 +1,5 @@
+id: sorting.order
+version: '1'
+domain: algorithms.sorting
+requires:
+  capabilities: [sort.integers]

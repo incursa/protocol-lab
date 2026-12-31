@@ -26,7 +26,8 @@ control-plane surfaces when needed.
   summaries, collector descriptors, and comparability classes.
 - [`measurement/v2/`](measurement/v2/) - canonical protocol metric definitions and
   normalized, snapshot-bound protocol execution results for typed scenarios.
-- [`package/v2/`](package/v2/) - component package manifests.
+- [`package/v2/`](package/v2/) - networking component package manifests.
+- [`package/v3/`](package/v3/) - component package manifests with explicit experiment domains.
 - [`public-report/v1/`](public-report/v1/) - evidence reports, publication manifests, report
   indexes, and artifact indexes.
 - [`run-plan/v1/`](run-plan/v1/) - immutable run-plan selection documents.

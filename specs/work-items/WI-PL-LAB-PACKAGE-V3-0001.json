@@ -1,0 +1,35 @@
+{
+  "$schema": "https://github.com/incursa/spec-trace/raw/refs/heads/main/model/model.schema.json",
+  "artifact_id": "WI-PL-LABPKG3-0001",
+  "artifact_type": "work_item",
+  "title": "Define the v3 component package contract",
+  "domain": "protocol-lab",
+  "status": "complete",
+  "owner": "protocol-lab-maintainers",
+  "related_artifacts": [
+    "SPEC-PL-LABPKG3",
+    "ARC-PL-LABPKG3",
+    "VER-PL-LABPKG3-0001"
+  ],
+  "addresses": [
+    "REQ-PL-LABPKG3-0001",
+    "REQ-PL-LABPKG3-0002",
+    "REQ-PL-LABPKG3-0003",
+    "REQ-PL-LABPKG3-0004",
+    "REQ-PL-LABPKG3-0005",
+    "REQ-PL-LABPKG3-0006"
+  ],
+  "design_links": [
+    "ARC-PL-LABPKG3"
+  ],
+  "summary": "Describe v3 domains and preserve existing v2 networking fixtures and schema.",
+  "verification_links": [
+    "VER-PL-LABPKG3-0001"
+  ],
+  "planned_changes": "Add the v3 schema, declarative examples, cross-file health checks and compatibility guidance.",
+  "out_of_scope": [
+    "Distribution services, executable content and runtime compatibility decisions.",
+    "Changing scenario, suite, run plan or report contracts."
+  ],
+  "verification_plan": "Check both versions, negative fixtures, domain and entry agreement, public boundaries and trace paths. Exercise exact classic DNS transport sets and diagnostic suite membership in v2 and v3."
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "protocol-lab-package-v2",
+  "packageId": "fixture.classic-dns-diagnostic",
+  "packageVersion": "1.0.0",
+  "kind": "scenario-pack",
+  "entryManifests": [
+    "suites/dns-classic-calibration-diagnostic-smoke.yaml",
+    "scenarios/dns/classic/query-a-udp.yaml",
+    "scenarios/dns/classic/query-a-tcp.yaml",
+    "scenarios/dns/classic/udp-truncated-tcp-retry.yaml"
+  ],
+  "providedScenarios": [
+    { "scenarioId": "dns.classic.udp.query.a", "protocols": ["dns-udp"] },
+    { "scenarioId": "dns.classic.tcp.query.a", "protocols": ["dns-tcp"] },
+    { "scenarioId": "dns.classic.udp-truncated-tcp-retry", "protocols": ["dns-udp", "dns-tcp"] }
+  ],
+  "providedSuites": [
+    { "suiteId": "dns-classic-calibration-diagnostic-smoke", "protocols": ["dns-udp", "dns-tcp"] }
+  ]
+}

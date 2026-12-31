@@ -1,0 +1,4 @@
+id: sorting.integers
+version: '1'
+domain: algorithms.sorting
+capabilities: [sort.integers]

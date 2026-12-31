@@ -65,7 +65,7 @@ directly.
   [`architecture/test-executor-contract-v1.md`](architecture/test-executor-contract-v1.md),
   with the snapshot-bound preparation handoff in
   [`architecture/test-executor-contract-v2.md`](architecture/test-executor-contract-v2.md)
-- Packages and run plans: [`lab/package-v2.md`](lab/package-v2.md) and
+- Packages and run plans: [Package v2](lab/package-v2.md), [Package v3](lab/package-v3.md) and
   [`lab/run-plan-v1.md`](lab/run-plan-v1.md)
 - Scenarios, suites, and load profiles:
   [`architecture/scenario-model.md`](architecture/scenario-model.md),
@@ -111,6 +111,7 @@ directly.
 - [`architecture/measurement-model.md`](architecture/measurement-model.md)
 - [`architecture/report-model.md`](architecture/report-model.md)
 - [`lab/package-v2.md`](lab/package-v2.md)
+- [`lab/package-v3.md`](lab/package-v3.md)
 - [`lab/run-plan-v1.md`](lab/run-plan-v1.md)
 - [`../specs/requirements/measurement-requirements.md`](../specs/requirements/measurement-requirements.md)
 - [`../specs/requirements/artifact-requirements.md`](../specs/requirements/artifact-requirements.md)

@@ -36,9 +36,9 @@ for trying the hosted lab or completing the component-package quickstart.
    [suite catalog](scenarios/suite-catalog.md), and the
    [load-profile catalog](scenarios/load-profile-catalog.md) to understand
    selected work.
-6. Read [run plan v1](lab/run-plan-v1.md) and
-   [package v2](lab/package-v2.md) for package-backed selection and
-   provenance.
+6. Read [run plan v1](lab/run-plan-v1.md) and [package v2](lab/package-v2.md)
+   for package selection and provenance. [Package v3](lab/package-v3.md)
+   describes experiment domains.
 7. Use [measurement model](architecture/measurement-model.md),
    [artifact model](architecture/artifact-model.md), and
    [report model](architecture/report-model.md) when interpreting evidence.

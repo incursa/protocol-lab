@@ -1,0 +1,69 @@
+{
+  "both": [
+    {"field": "familyEvidence.requestProtocol", "value": "webtransport"},
+    {"field": "familyEvidence.requestProtocol", "value": "websocket"},
+    {"field": "familyEvidence.requestProtocol", "remove": true},
+    {"field": "familyEvidence.protocolVersion", "value": "other"},
+    {"field": "familyEvidence.binding", "value": "http2-extended-connect"},
+    {"field": "familyEvidence.rankable", "value": true},
+    {"field": "familyEvidence.evidenceScope", "value": "benchmark"},
+    {"field": "familyEvidence.completedOperations", "value": 0},
+    {"field": "familyEvidence.failedOperations", "value": 1},
+    {"field": "familyEvidence.timedOutOperations", "value": 1},
+    {"field": "familyEvidence.datagramsEnabled", "value": false},
+    {"field": "familyEvidence.sessionCount", "value": 2},
+    {"field": "familyEvidence.cleanCompletion", "value": false},
+    {"field": "familyEvidence.sessionCloseCode", "value": 1},
+    {"field": "familyEvidence.handshakeStatus", "value": 404},
+    {"field": "protocolProof.requested", "value": "websocket"},
+    {"field": "protocolProof.observed", "value": "h3"},
+    {"field": "protocolProof.binding", "value": "websocket"},
+    {"field": "protocolProof.fallbackOccurred", "value": true},
+    {"field": "protocolProof.protocolStack.0", "value": "h3"},
+    {"field": "runBinding.scenarioSnapshot.version", "value": "2.0.0"},
+    {"field": "runBinding.loadProfileSnapshot.id", "value": "other"},
+    {"field": "validation.checks.5.checkId", "value": "pseudo-protocol:webtransport"},
+    {"field": "validation.checks.5.required", "value": false},
+    {"field": "validation.checks.5.outcome", "value": "not-run"},
+    {"field": "validation.checks.5", "remove": true},
+    {"field": "validation.checks.4.checkId", "value": "pseudo-protocol:webtransport-h3"},
+    {"field": "validation.overallOutcome", "value": "fail"},
+    {"field": "outcome", "value": "failed"},
+    {"field": "metrics.0.metricId", "value": "bytesPerSecond"},
+    {"field": "metrics.0.unit", "value": "bytes"},
+    {"field": "metrics.0", "remove": true},
+    {"field": "artifacts.4.path", "value": "result.json"},
+    {"field": "endpointProof.path", "value": "/other"}
+  ],
+  "stream": [
+    {"field": "familyEvidence.dataPath", "value": "webtransport-datagram"},
+    {"field": "familyEvidence.echoedBytes", "value": 65535},
+    {
+      "field": "familyEvidence.echoedSha256",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {"field": "familyEvidence.bidirectionalStreamCount", "value": 2},
+    {"field": "familyEvidence.streamDirection", "value": "server-initiated-bidirectional"},
+    {"field": "familyEvidence.lostDatagrams", "value": 0},
+    {"field": "runBinding.scenarioSnapshot.id", "value": "webtransport.session-datagram-echo"},
+    {"field": "metrics.10.value", "value": 1}
+  ],
+  "datagram": [
+    {"field": "familyEvidence.dataPath", "value": "client-initiated-bidirectional-stream"},
+    {"field": "familyEvidence.lostDatagrams", "value": 1},
+    {"field": "familyEvidence.orderedDatagramEcho", "value": false},
+    {"field": "familyEvidence.echoedDatagramCount", "value": 31},
+    {"field": "familyEvidence.payloadBytesPerDatagram", "value": 255},
+    {
+      "field": "familyEvidence.payloadSetSha256",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": "familyEvidence.echoedPayloadSetSha256",
+      "value": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {"field": "familyEvidence.bidirectionalStreamCount", "value": 1},
+    {"field": "runBinding.scenarioSnapshot.id", "value": "webtransport.session-bidi-echo"},
+    {"field": "metrics.11.value", "value": 1}
+  ]
+}

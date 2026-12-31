@@ -1170,7 +1170,7 @@
               ],
               "properties": {
                 "method": { "const": "CONNECT" },
-                "protocol": { "const": "webtransport" },
+                "protocol": { "enum": ["webtransport", "webtransport-h3"] },
                 "scheme": { "const": "https" },
                 "authority": { "type": "string", "minLength": 1 },
                 "path": { "type": "string", "pattern": "^/" },
@@ -1358,8 +1358,35 @@
           }
         },
         {
+          "if": { "properties": { "id": { "const": "webtransport.session-bidi-echo" } } },
+          "then": {
+            "required": ["webTransport"],
+            "properties": { "webTransport": { "properties": { "operation": { "const": "session-bidi-echo" } } } }
+          }
+        },
+        {
+          "if": { "properties": { "id": { "const": "webtransport.session-datagram-echo" } } },
+          "then": {
+            "required": ["webTransport"],
+            "properties": { "webTransport": { "properties": { "operation": { "const": "session-datagram-echo" } } } }
+          }
+        },
+        {
           "if": { "required": ["webTransport"] },
           "then": {
+            "if": { "properties": { "version": { "const": "2.0.0" } } },
+            "then": {
+              "properties": {
+                "webTransport": { "properties": { "handshake": { "properties": { "protocol": { "const": "webtransport" } } } } },
+                "validation": { "properties": { "checks": { "contains": { "const": "pseudo-protocol:webtransport" } } } }
+              }
+            },
+            "else": {
+              "properties": {
+                "webTransport": { "properties": { "handshake": { "properties": { "protocol": { "const": "webtransport-h3" } } } } },
+                "validation": { "properties": { "checks": { "contains": { "const": "pseudo-protocol:webtransport-h3" } } } }
+              }
+            },
             "properties": {
               "family": { "const": "webtransport" },
               "protocol": { "const": "webtransport" },
@@ -1371,7 +1398,15 @@
                 }
               },
               "validation": {
+                "required": ["checks"],
                 "properties": {
+                  "required": { "const": true },
+                  "checks": {
+                    "contains": { "pattern": "^pseudo-protocol:" },
+                    "minContains": 1,
+                    "maxContains": 1,
+                    "allOf": [{ "contains": { "const": "extended-connect" } }]
+                  },
                   "protocol": {
                     "properties": {
                       "requested": { "const": "webtransport-over-h3" },

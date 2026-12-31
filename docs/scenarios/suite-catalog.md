@@ -36,7 +36,7 @@ The root catalog includes two suite groups:
 | WebSocket/H1 TLS | `http1-websocket-tls-performance-smoke` | `http1-websocket-tls-performance-comparison` |
 | WebSocket/H2 | `http2-websocket-performance-smoke` | `http2-websocket-performance-comparison` |
 | WebSocket/H3 | `http3-websocket-performance-smoke` | `http3-websocket-performance-comparison` |
-| WebTransport/H3 | `webtransport-performance-smoke` | None |
+| WebTransport/H3 | `webtransport-performance-smoke`, `webtransport-datagram-performance-smoke` | None |
 | MASQUE CONNECT-UDP/H3 | None | `masque-connect-udp-performance-comparison` |
 
 ## Intent Rules
@@ -50,7 +50,7 @@ The `http3-peer-characterization` suite is diagnostic external-peer evidence:
 it can make package-backed peer rows visible in reports, but it does not create
 an official payload benchmark ranking.
 
-The WebTransport smoke suite is diagnostic and non-rankable. All new comparison suites are candidates only. Their load profiles set
+Both WebTransport smoke suites are diagnostic and non-rankable. All new comparison suites are candidates only. Their load profiles set
 `publishable: false`, and each exact protocol binding remains a separate
 comparison group. The MASQUE comparison suite requires explicit client, proxy,
 and UDP echo-target roles and cannot be satisfied by ordinary HTTP proxying,

@@ -27,13 +27,14 @@ in implementation repositories.
 - Measurement and artifact contracts
 - Public report bundle and index contracts
 - Traceability and fixture coverage
+- [Experimental WebTransport stream and datagram echo](../scenarios/catalog.md#webtransport-session-binding)
 - TLS 1.2/1.3, gRPC/H2, secure and classic diagnostic DNS, and
   binding-specific WebSocket performance
   contract maturation
 
 ## Deferred Protocol Families
 
-- WebTransport until its HTTP mappings are final standards
+- WebTransport scenarios beyond the two diagnostic echo workloads
 - WebRTC and WebRTC DataChannel
 - Oblivious HTTP
 - gRPC-Web and gRPC over HTTP/3

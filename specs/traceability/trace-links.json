@@ -1334,9 +1334,23 @@
       "verification": ["specs/verification/VER-PL-WEBTRANSPORT-PERFORMANCE-0001.json"]
     },
     {
+      "id": "REQ-PL-WTPERF-0002",
+      "schemas": ["schemas/scenario/v2/scenario.schema.json", "schemas/measurement/v2/protocol-execution-result.schema.json"],
+      "fixtures": ["scenarios/webtransport/session-bidi-echo.yaml", "scenarios/webtransport/session-datagram-echo.yaml", "fixtures/public-contracts/scenarios/webtransport-connect-cases.json", "fixtures/public-contracts/measurement/valid/protocol-execution-result-v2-webtransport-stream.json", "fixtures/public-contracts/measurement/valid/protocol-execution-result-v2-webtransport-datagram.json", "fixtures/public-contracts/measurement/webtransport-negative-cases.json"],
+      "architecture": ["specs/architecture/ARC-PL-WEBTRANSPORT-PERFORMANCE.json"],
+      "verification": ["specs/verification/VER-PL-WEBTRANSPORT-PERFORMANCE-0001.json"]
+    },
+    {
       "id": "REQ-PL-WTPERF-0003",
-      "schemas": ["schemas/scenario/v2/scenario.schema.json", "schemas/validation/v1/check-outcomes.schema.json"],
-      "fixtures": ["scenarios/webtransport/session-bidi-echo.yaml"],
+      "schemas": ["schemas/scenario/v2/scenario.schema.json", "schemas/validation/v1/check-outcomes.schema.json", "schemas/measurement/v2/protocol-execution-result.schema.json"],
+      "fixtures": ["scenarios/webtransport/session-bidi-echo.yaml", "fixtures/public-contracts/measurement/valid/protocol-execution-result-v2-webtransport-stream.json", "fixtures/public-contracts/measurement/webtransport-negative-cases.json"],
+      "architecture": ["specs/architecture/ARC-PL-WEBTRANSPORT-PERFORMANCE.json"],
+      "verification": ["specs/verification/VER-PL-WEBTRANSPORT-PERFORMANCE-0001.json"]
+    },
+    {
+      "id": "REQ-PL-WTPERF-0004",
+      "schemas": ["schemas/measurement/v2/protocol-execution-result.schema.json"],
+      "fixtures": ["fixtures/public-contracts/measurement/valid/protocol-execution-result-v2-webtransport-stream.json", "fixtures/public-contracts/measurement/valid/protocol-execution-result-v2-webtransport-datagram.json", "fixtures/public-contracts/measurement/webtransport-negative-cases.json"],
       "architecture": ["specs/architecture/ARC-PL-WEBTRANSPORT-PERFORMANCE.json"],
       "verification": ["specs/verification/VER-PL-WEBTRANSPORT-PERFORMANCE-0001.json"]
     },
@@ -1356,8 +1370,8 @@
     },
     {
       "id": "REQ-PL-WTPERF-0007",
-      "schemas": ["schemas/scenario/v2/scenario.schema.json", "schemas/load-profile/v2/load-profile.schema.json"],
-      "fixtures": ["scenarios/webtransport/session-datagram-echo.yaml", "load-profiles/webtransport-datagram-smoke.yaml", "suites/webtransport-datagram-performance-smoke.yaml"],
+      "schemas": ["schemas/scenario/v2/scenario.schema.json", "schemas/load-profile/v2/load-profile.schema.json", "schemas/measurement/v2/protocol-execution-result.schema.json"],
+      "fixtures": ["scenarios/webtransport/session-datagram-echo.yaml", "load-profiles/webtransport-datagram-smoke.yaml", "suites/webtransport-datagram-performance-smoke.yaml", "fixtures/public-contracts/measurement/valid/protocol-execution-result-v2-webtransport-datagram.json", "fixtures/public-contracts/measurement/webtransport-negative-cases.json"],
       "architecture": ["specs/architecture/ARC-PL-WEBTRANSPORT-PERFORMANCE.json"],
       "verification": ["specs/verification/VER-PL-WEBTRANSPORT-PERFORMANCE-0001.json"]
     },

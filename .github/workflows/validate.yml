@@ -720,6 +720,74 @@ jobs:
                   if isinstance(scenario_id, str) and scenario_id.startswith("http."):
                       errors.append(f"{rel(path)}: stale generic http.* scenario id {scenario_id}")
 
+          # Only historical pins can use the original CONNECT token.
+          connect_cases = json_docs[root / "fixtures/public-contracts/scenarios/webtransport-connect-cases.json"]["cases"]
+          if not connect_cases:
+              errors.append("Missing WebTransport CONNECT cases")
+          for operation in ("session-bidi-echo", "session-datagram-echo"):
+              path = root / "scenarios" / "webtransport" / f"{operation}.yaml"
+              scenario = yaml_docs[path]
+              wt = scenario["webTransport"]
+              if (scenario["id"] != f"webtransport.{operation}" or wt["operation"] != operation
+                      or scenario["schemaVersion"] != "2.0" or scenario["version"] != "2.1.0"
+                      or wt["handshake"]["protocol"] != "webtransport-h3"):
+                  errors.append(f"{rel(path)}: unexpected WebTransport operation, version or CONNECT token")
+              for case in connect_cases:
+                  example = deepcopy(scenario)
+                  example["version"] = case["version"]
+                  example["webTransport"]["handshake"]["protocol"] = case["token"]
+                  checks = [c for c in example["validation"]["checks"] if not c.startswith("pseudo-protocol:")]
+                  example["validation"]["checks"] = checks + ["pseudo-protocol:" + t for t in case["checks"]]
+                  if scenario_validators["2.0"].is_valid(example) != case["valid"]:
+                      errors.append(f"{rel(path)}: incorrect CONNECT validation for {case}")
+
+          # Each mutation starts with a complete diagnostic result and changes one field.
+          measurements = root / "fixtures/public-contracts/measurement"
+          negative_cases = json_docs[measurements / "webtransport-negative-cases.json"]
+          Draft202012Validator.check_schema(protocol_execution_result_schema)
+          for lane in ("stream", "datagram"):
+              path = measurements / "valid" / f"protocol-execution-result-v2-webtransport-{lane}.json"
+              result = json_docs[path]
+              snapshots = result["runBinding"]
+              scenario = yaml_docs[scenario_ids[snapshots["scenarioSnapshot"]["id"]]]
+              profile = yaml_docs[root / "load-profiles" / (snapshots["loadProfileSnapshot"]["id"] + ".yaml")]
+              for key, document in (("scenarioSnapshot", scenario), ("loadProfileSnapshot", profile)):
+                  encoded = json.dumps(document, sort_keys=True, separators=(",", ":")).encode("utf-8")
+                  if snapshots[key]["sha256"] != hashlib.sha256(encoded).hexdigest():
+                      errors.append(f"{rel(path)}: stale {key} digest")
+              if {c["checkId"] for c in result["validation"]["checks"]} != set(scenario["validation"]["checks"]):
+                  errors.append(f"{rel(path)}: result checks differ from the selected scenario")
+              if not set(scenario["requiredMetrics"]).issubset(m["metricId"] for m in result["metrics"]):
+                  errors.append(f"{rel(path)}: missing scenario metrics")
+              declared = scenario["webTransport"]
+              evidence = result["familyEvidence"]
+              if lane == "stream":
+                  payload = bytes(index % 251 for index in range(65536))
+                  digest_key = "payloadSha256"
+              else:
+                  payload = bytes((index + offset) % 251 for index in range(32) for offset in range(256))
+                  digest_key = "payloadSetSha256"
+              digest = hashlib.sha256(payload).hexdigest()
+              if declared[digest_key] != digest or evidence[digest_key] != digest:
+                  errors.append(f"{rel(path)}: payload digest differs from the deterministic workload")
+              if evidence["requestProtocol"] != declared["handshake"]["protocol"]:
+                  errors.append(f"{rel(path)}: CONNECT token disagrees with the scenario")
+              if not negative_cases["both"] or not negative_cases[lane]:
+                  errors.append(f"{rel(path)}: missing negative cases")
+              for case in negative_cases["both"] + negative_cases[lane]:
+                  example = deepcopy(result)
+                  target = example
+                  *parents, field = case["field"].split(".")
+                  for key in parents:
+                      target = target[int(key) if key.isdigit() else key]
+                  key = int(field) if field.isdigit() else field
+                  if case.get("remove"):
+                      del target[key]
+                  else:
+                      target[key] = case["value"]
+                  if protocol_execution_result_validator.is_valid(example):
+                      errors.append(f"{rel(path)}: invalid {case['field']} unexpectedly accepted")
+
           specification_documents = {
               data.get("documentId"): (path, data)
               for path, data in specification_records.items()

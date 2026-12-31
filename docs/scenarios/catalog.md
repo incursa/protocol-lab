@@ -21,7 +21,7 @@ or executable validation logic.
 | WebSocket over HTTP/1.1 | `http1.websocket.rfc6455.cleartext.*`, `http1.websocket.rfc6455.tls.*` | `h1` | [`scenarios/http1/websocket/`](../../scenarios/http1/websocket/) | Separate draft cleartext ws and TLS-protected wss contracts |
 | WebSocket over HTTP/2 | `http2.websocket.rfc8441.*` | `h2` | [`scenarios/http2/websocket/`](../../scenarios/http2/websocket/) | Draft public contracts |
 | WebSocket over HTTP/3 | `http3.websocket.rfc9220.*` | `h3` | [`scenarios/http3/websocket/`](../../scenarios/http3/websocket/) | Draft public contracts; package-aligned IDs retained |
-| WebTransport | `webtransport.*` | `webtransport` over `h3` | [`scenarios/webtransport/`](../../scenarios/webtransport/) | `webtransport.session-bidi-echo` is executable-contract ready; `session-open` remains a placeholder |
+| WebTransport | `webtransport.*` | `webtransport` over `h3` | [`scenarios/webtransport/`](../../scenarios/webtransport/) | Bidirectional stream and datagram echo contracts with diagnostic smoke suites |
 | MASQUE | `masque.*` | `masque` over `h3` | [`scenarios/masque/`](../../scenarios/masque/) | `masque.connect-udp-tunnel` is executable-contract ready; the setup-only CONNECT-UDP placeholder and CONNECT-IP draft remain non-executable |
 | TLS | `tls.*` | `tls` | [`scenarios/tls/`](../../scenarios/tls/) | TLS 1.2/1.3 lifecycle, authentication, early-data, KeyUpdate, and record contracts |
 | gRPC over HTTP/2 | `grpc.h2.*` | `h2` | [`scenarios/grpc/h2/`](../../scenarios/grpc/h2/) | Unary, all streaming shapes, terminal outcomes, gzip, metadata, size boundaries, and channel lifecycle |
@@ -42,6 +42,43 @@ Placeholder scenarios document future contract intent. They do not imply that
 any conforming runner, adapter, test executor, package, or hosted lab can
 execute them. Planned/open families are tracked here until a useful
 implementation-neutral scenario shape is ready.
+
+## WebTransport session binding
+
+The [stream](../../scenarios/webtransport/session-bidi-echo.yaml) and
+[datagram](../../scenarios/webtransport/session-datagram-echo.yaml) echo
+scenarios keep `webtransport` as their family and protocol. Definition
+version `2.1.0` selects the HTTP/3 Extended CONNECT token `webtransport-h3`
+from [draft 15, section 3.2](https://www.ietf.org/archive/id/draft-ietf-webtrans-http3-15.html#section-3.2).
+The handshake and the single `pseudo-protocol:webtransport-h3` check must
+agree. The scenario schema version stays `2.0`.
+
+Historical `2.0.0` snapshots retain their original `webtransport` token and
+check. Keep their pins and evidence separate. Server acceptance of both
+tokens cannot prove which one the client sent.
+
+### WebTransport diagnostics
+
+The [execution result schema](../../schemas/measurement/v2/protocol-execution-result.schema.json)
+defines completed single-host diagnostics for both echo scenarios.
+The protocol proof records `webtransport-over-h3` as requested and observed
+over `webtransport-over-http3`, with no fallback. The family evidence records
+the actual Extended CONNECT `requestProtocol` as `webtransport-h3`. HTTP status
+200 and ALPN `h3` alone cannot establish that binding.
+
+The [stream example](../../fixtures/public-contracts/measurement/valid/protocol-execution-result-v2-webtransport-stream.json)
+binds the sent and echoed hashes to one 65,536-byte stream. The
+[datagram example](../../fixtures/public-contracts/measurement/valid/protocol-execution-result-v2-webtransport-datagram.json)
+binds the ordered hashes to 32 datagrams of 256 bytes with zero loss.
+These fixtures use synthetic measurements and artifact references.
+They illustrate the declaration format and carry no ranking or publication claim.
+
+Each result pins its scenario and smoke profile. Require every declared check
+exactly once with a passing outcome. Compare metric identities, units and
+aggregations with the [metric catalog](../../fixtures/public-contracts/measurement/valid/protocol-family-metric-catalog-v2.json).
+Retain the unmodified component `result.json` as `component-result.raw.json`
+alongside protocol, validation, summary, payload and output evidence.
+Verify the referenced bytes and operation totals before relying on a result.
 
 ## Scenario Families
 
@@ -66,7 +103,7 @@ negotiated cryptography. Resolver-role scenarios are cold-cache diagnostics
 with a runner-provided local authority as their only upstream; they are not
 comparable with authoritative-server scenarios.
 - binding-specific WebSocket scenarios: `http1.websocket.*`, `http2.websocket.*`, `http3.websocket.*`
-- WebTransport and MASQUE data-path scenarios: `webtransport.session-bidi-echo`, `masque.connect-udp-tunnel`
+- WebTransport and MASQUE data-path scenarios: `webtransport.session-bidi-echo`, `webtransport.session-datagram-echo`, `masque.connect-udp-tunnel`
 - Future placeholders: `webtransport.session-open`, `masque.connect-udp`, and `masque.connect-ip-tunnel`
 - Network profile documents under
   [`scenarios/network/profiles/`](../../scenarios/network/profiles/) are

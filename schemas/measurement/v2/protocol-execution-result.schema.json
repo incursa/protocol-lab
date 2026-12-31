@@ -350,6 +350,9 @@
         },
         {
           "$ref": "#/$defs/websocketEvidence"
+        },
+        {
+          "$ref": "#/$defs/webTransportEvidence"
         }
       ]
     },
@@ -365,6 +368,24 @@
       ]
     }
   },
+  "if": {
+    "anyOf": [
+      {"properties": {"familyEvidence": {"properties": {"family": {"const": "webtransport"}}}}},
+      {
+        "properties": {
+          "runBinding": {
+            "properties": {
+              "scenarioSnapshot": {"properties": {"id": {"enum": ["webtransport.session-bidi-echo", "webtransport.session-datagram-echo"]}}}
+            }
+          }
+        }
+      },
+      {"properties": {"protocolProof": {"properties": {"binding": {"const": "webtransport-over-http3"}}}}},
+      {"properties": {"protocolProof": {"properties": {"requested": {"const": "webtransport-over-h3"}}}}},
+      {"properties": {"protocolProof": {"properties": {"observed": {"const": "webtransport-over-h3"}}}}}
+    ]
+  },
+  "then": { "$ref": "#/$defs/webTransportResult" },
   "$defs": {
     "snapshot": {
       "type": "object",
@@ -905,6 +926,257 @@
           }
         }
       ]
+    },
+    "webTransportEvidence": {
+      "type": "object",
+      "unevaluatedProperties": false,
+      "required": [
+        "family",
+        "binding",
+        "protocolVersion",
+        "requestProtocol",
+        "alpn",
+        "tlsVersion",
+        "handshakeStatus",
+        "datagramsEnabled",
+        "sessionEstablished",
+        "sessionCount",
+        "sessionCloseCode",
+        "cleanCompletion",
+        "completedOperations",
+        "failedOperations",
+        "timedOutOperations",
+        "evidenceScope",
+        "rankable"
+      ],
+      "properties": {
+        "family": {"const": "webtransport"},
+        "binding": {"const": "http3-extended-connect"},
+        "protocolVersion": {"const": "draft-ietf-webtrans-http3"},
+        "requestProtocol": {"const": "webtransport-h3"},
+        "alpn": {"const": "h3"},
+        "tlsVersion": {"const": "tls1.3"},
+        "handshakeStatus": {"const": 200},
+        "datagramsEnabled": {"const": true},
+        "sessionEstablished": {"const": true},
+        "sessionCount": {"const": 1},
+        "sessionCloseCode": {"const": 0},
+        "cleanCompletion": {"const": true},
+        "completedOperations": {"type": "integer", "minimum": 1},
+        "failedOperations": {"const": 0},
+        "timedOutOperations": {"const": 0},
+        "evidenceScope": {"const": "diagnostic-single-host"},
+        "rankable": {"const": false}
+      },
+      "oneOf": [
+        {
+          "required": ["dataPath", "streamDirection", "bidirectionalStreamCount", "payloadBytes", "payloadSha256", "echoedBytes", "echoedSha256"],
+          "properties": {
+            "dataPath": {"const": "client-initiated-bidirectional-stream"},
+            "streamDirection": {"const": "client-initiated-bidirectional"},
+            "bidirectionalStreamCount": {"const": 1},
+            "payloadBytes": {"const": 65536},
+            "payloadSha256": {"const": "4b640d85ab3ba30fd02c9fc9db4a8928f416322ad27022ea58a65aaee68a4df2"},
+            "echoedBytes": {"const": 65536},
+            "echoedSha256": {"const": "4b640d85ab3ba30fd02c9fc9db4a8928f416322ad27022ea58a65aaee68a4df2"}
+          }
+        },
+        {
+          "required": ["dataPath", "datagramCount", "payloadBytesPerDatagram", "payloadGenerator", "payloadSetSha256", "echoedDatagramCount", "echoedPayloadSetSha256", "orderedDatagramEcho", "lostDatagrams"],
+          "properties": {
+            "dataPath": {"const": "webtransport-datagram"},
+            "datagramCount": {"const": 32},
+            "payloadBytesPerDatagram": {"const": 256},
+            "payloadGenerator": {"const": "datagram-index-plus-octet-mod-251"},
+            "payloadSetSha256": {"const": "2e975a37b4bff0a8022c0f89ab19e9a8e2599300e557e9b8ce3eff364cd33e8b"},
+            "echoedDatagramCount": {"const": 32},
+            "echoedPayloadSetSha256": {"const": "2e975a37b4bff0a8022c0f89ab19e9a8e2599300e557e9b8ce3eff364cd33e8b"},
+            "orderedDatagramEcho": {"const": true},
+            "lostDatagrams": {"const": 0}
+          }
+        }
+      ]
+    },
+    "webTransportResult": {
+      "properties": {
+        "familyEvidence": {"properties": {"family": {"const": "webtransport"}}},
+        "outcome": {"const": "completed"},
+        "protocolProof": {
+          "properties": {
+            "requested": {"const": "webtransport-over-h3"},
+            "observed": {"const": "webtransport-over-h3"},
+            "binding": {"const": "webtransport-over-http3"},
+            "protocolStack": {"const": ["webtransport", "h3", "quic-v1", "tls1.3", "udp"]},
+            "fallbackAllowed": {"const": false},
+            "fallbackOccurred": {"const": false}
+          }
+        },
+        "endpointProof": {"properties": {"scheme": {"const": "https"}, "path": {"const": "/webtransport/echo"}}, "required": ["path"]},
+        "validation": {"properties": {"overallOutcome": {"const": "pass"}, "allRequiredChecksPassed": {"const": true}, "checks": {"items": {"properties": {"required": {"const": true}, "outcome": {"const": "pass"}}}}}},
+        "artifacts": {
+          "allOf": [
+            {"contains": {"properties": {"path": {"const": "validation.json"}}}, "maxContains": 1},
+            {"contains": {"properties": {"path": {"const": "protocol-proof.json"}}}, "maxContains": 1},
+            {"contains": {"properties": {"path": {"const": "webtransport-summary.json"}}}, "maxContains": 1},
+            {"contains": {"properties": {"path": {"const": "payload-hash.json"}}}, "maxContains": 1},
+            {"contains": {"properties": {"path": {"const": "component-result.raw.json"}}}, "maxContains": 1},
+            {"contains": {"properties": {"path": {"const": "load.stdout.log"}}}, "maxContains": 1},
+            {"contains": {"properties": {"path": {"const": "load.stderr.log"}}}, "maxContains": 1}
+          ]
+        }
+      },
+      "if": {"properties": {"familyEvidence": {"properties": {"dataPath": {"const": "client-initiated-bidirectional-stream"}}}}},
+      "then": {"$ref": "#/$defs/webTransportStreamResult"},
+      "else": {"$ref": "#/$defs/webTransportDatagramResult"}
+    },
+    "webTransportStreamResult": {
+      "properties": {
+        "runBinding": {
+          "properties": {
+            "scenarioSnapshot": {"properties": {"id": {"const": "webtransport.session-bidi-echo"}, "version": {"const": "2.1.0"}}},
+            "loadProfileSnapshot": {"properties": {"id": {"const": "webtransport-smoke"}, "version": {"const": "2.0.0"}}}
+          }
+        },
+        "familyEvidence": {"properties": {"dataPath": {"const": "client-initiated-bidirectional-stream"}}},
+        "validation": {
+          "properties": {
+            "checks": {
+              "maxItems": 16,
+              "allOf": [
+                {"contains": {"properties": {"checkId": {"const": "protocol:webtransport-over-h3"}}}},
+                {"contains": {"properties": {"checkId": {"const": "tls:1.3"}}}},
+                {"contains": {"properties": {"checkId": {"const": "alpn:h3"}}}},
+                {"contains": {"properties": {"checkId": {"const": "no-fallback"}}}},
+                {"contains": {"properties": {"checkId": {"const": "extended-connect"}}}},
+                {"contains": {"properties": {"checkId": {"const": "pseudo-protocol:webtransport-h3"}}}},
+                {"contains": {"properties": {"checkId": {"const": "response-status:200"}}}},
+                {"contains": {"properties": {"checkId": {"const": "session-established"}}}},
+                {"contains": {"properties": {"checkId": {"const": "client-initiated-bidirectional-stream"}}}},
+                {"contains": {"properties": {"checkId": {"const": "stream-count:1"}}}},
+                {"contains": {"properties": {"checkId": {"const": "payload-bytes:65536"}}}},
+                {"contains": {"properties": {"checkId": {"const": "payload-sha256"}}}},
+                {"contains": {"properties": {"checkId": {"const": "ordered-echo"}}}},
+                {"contains": {"properties": {"checkId": {"const": "session-close-code:0"}}}},
+                {"contains": {"properties": {"checkId": {"const": "zero-unexpected-failures"}}}},
+                {"contains": {"properties": {"checkId": {"const": "zero-timeouts"}}}}
+              ]
+            }
+          }
+        },
+        "metrics": {
+          "items": {
+            "anyOf": [
+              {"properties": {"metricId": {"const": "sessionsPerSecond"}, "unit": {"const": "operations-per-second"}, "aggregation": {"const": "measured-window-rate"}, "value": {"exclusiveMinimum": 0}}},
+              {"properties": {"metricId": {"const": "bytesPerSecond"}, "unit": {"const": "bytes-per-second"}, "aggregation": {"const": "measured-window-rate"}, "value": {"exclusiveMinimum": 0}}},
+              {"properties": {"metricId": {"const": "streamLatencyMean"}, "unit": {"const": "milliseconds"}, "aggregation": {"const": "mean"}, "value": {"minimum": 0}}},
+              {"properties": {"metricId": {"const": "streamLatencyP50"}, "unit": {"const": "milliseconds"}, "aggregation": {"const": "p50"}, "value": {"minimum": 0}}},
+              {"properties": {"metricId": {"const": "streamLatencyP75"}, "unit": {"const": "milliseconds"}, "aggregation": {"const": "p75"}, "value": {"minimum": 0}}},
+              {"properties": {"metricId": {"const": "streamLatencyP90"}, "unit": {"const": "milliseconds"}, "aggregation": {"const": "p90"}, "value": {"minimum": 0}}},
+              {"properties": {"metricId": {"const": "streamLatencyP95"}, "unit": {"const": "milliseconds"}, "aggregation": {"const": "p95"}, "value": {"minimum": 0}}},
+              {"properties": {"metricId": {"const": "streamLatencyP99"}, "unit": {"const": "milliseconds"}, "aggregation": {"const": "p99"}, "value": {"minimum": 0}}},
+              {"properties": {"metricId": {"const": "completedOperations"}, "unit": {"const": "operations"}, "aggregation": {"const": "total"}, "value": {"exclusiveMinimum": 0, "type": "integer"}}},
+              {"properties": {"metricId": {"const": "failedOperations"}, "unit": {"const": "operations"}, "aggregation": {"const": "total"}, "value": {"const": 0}}},
+              {"properties": {"metricId": {"const": "timedOutOperations"}, "unit": {"const": "operations"}, "aggregation": {"const": "total"}, "value": {"const": 0}}},
+              {"properties": {"metricId": {"const": "totalTransferredBytes"}, "unit": {"const": "bytes"}, "aggregation": {"const": "total"}, "value": {"exclusiveMinimum": 0, "type": "integer"}}},
+              {"properties": {"metricId": {"const": "effectiveStreams"}, "unit": {"const": "count"}, "aggregation": {"const": "time-weighted-mean"}, "value": {"exclusiveMinimum": 0}}},
+              {"properties": {"metricId": {"const": "effectiveSessions"}, "unit": {"const": "count"}, "aggregation": {"const": "time-weighted-mean"}, "value": {"exclusiveMinimum": 0}}}
+            ]
+          },
+          "allOf": [
+            {"contains": {"properties": {"metricId": {"const": "sessionsPerSecond"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "bytesPerSecond"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "streamLatencyMean"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "streamLatencyP50"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "streamLatencyP75"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "streamLatencyP90"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "streamLatencyP95"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "streamLatencyP99"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "completedOperations"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "failedOperations"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "timedOutOperations"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "totalTransferredBytes"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "effectiveStreams"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "effectiveSessions"}}}, "minContains": 0, "maxContains": 1}
+          ]
+        }
+      }
+    },
+    "webTransportDatagramResult": {
+      "properties": {
+        "runBinding": {
+          "properties": {
+            "scenarioSnapshot": {"properties": {"id": {"const": "webtransport.session-datagram-echo"}, "version": {"const": "2.1.0"}}},
+            "loadProfileSnapshot": {"properties": {"id": {"const": "webtransport-datagram-smoke"}, "version": {"const": "2.0.0"}}}
+          }
+        },
+        "familyEvidence": {"properties": {"dataPath": {"const": "webtransport-datagram"}}},
+        "validation": {
+          "properties": {
+            "checks": {
+              "maxItems": 17,
+              "allOf": [
+                {"contains": {"properties": {"checkId": {"const": "protocol:webtransport-over-h3"}}}},
+                {"contains": {"properties": {"checkId": {"const": "tls:1.3"}}}},
+                {"contains": {"properties": {"checkId": {"const": "alpn:h3"}}}},
+                {"contains": {"properties": {"checkId": {"const": "no-fallback"}}}},
+                {"contains": {"properties": {"checkId": {"const": "extended-connect"}}}},
+                {"contains": {"properties": {"checkId": {"const": "pseudo-protocol:webtransport-h3"}}}},
+                {"contains": {"properties": {"checkId": {"const": "response-status:200"}}}},
+                {"contains": {"properties": {"checkId": {"const": "session-established"}}}},
+                {"contains": {"properties": {"checkId": {"const": "webtransport-datagrams-negotiated"}}}},
+                {"contains": {"properties": {"checkId": {"const": "datagram-count:32"}}}},
+                {"contains": {"properties": {"checkId": {"const": "datagram-bytes:256"}}}},
+                {"contains": {"properties": {"checkId": {"const": "datagram-payload-set-sha256"}}}},
+                {"contains": {"properties": {"checkId": {"const": "ordered-datagram-echo"}}}},
+                {"contains": {"properties": {"checkId": {"const": "session-close-code:0"}}}},
+                {"contains": {"properties": {"checkId": {"const": "zero-lost-datagrams"}}}},
+                {"contains": {"properties": {"checkId": {"const": "zero-unexpected-failures"}}}},
+                {"contains": {"properties": {"checkId": {"const": "zero-timeouts"}}}}
+              ]
+            }
+          }
+        },
+        "metrics": {
+          "items": {
+            "anyOf": [
+              {"properties": {"metricId": {"const": "sessionsPerSecond"}, "unit": {"const": "operations-per-second"}, "aggregation": {"const": "measured-window-rate"}, "value": {"exclusiveMinimum": 0}}},
+              {"properties": {"metricId": {"const": "datagramsPerSecond"}, "unit": {"const": "datagrams-per-second"}, "aggregation": {"const": "measured-window-rate"}, "value": {"exclusiveMinimum": 0}}},
+              {"properties": {"metricId": {"const": "bytesPerSecond"}, "unit": {"const": "bytes-per-second"}, "aggregation": {"const": "measured-window-rate"}, "value": {"exclusiveMinimum": 0}}},
+              {"properties": {"metricId": {"const": "datagramLatencyMean"}, "unit": {"const": "milliseconds"}, "aggregation": {"const": "mean"}, "value": {"minimum": 0}}},
+              {"properties": {"metricId": {"const": "datagramLatencyP50"}, "unit": {"const": "milliseconds"}, "aggregation": {"const": "p50"}, "value": {"minimum": 0}}},
+              {"properties": {"metricId": {"const": "datagramLatencyP75"}, "unit": {"const": "milliseconds"}, "aggregation": {"const": "p75"}, "value": {"minimum": 0}}},
+              {"properties": {"metricId": {"const": "datagramLatencyP90"}, "unit": {"const": "milliseconds"}, "aggregation": {"const": "p90"}, "value": {"minimum": 0}}},
+              {"properties": {"metricId": {"const": "datagramLatencyP95"}, "unit": {"const": "milliseconds"}, "aggregation": {"const": "p95"}, "value": {"minimum": 0}}},
+              {"properties": {"metricId": {"const": "datagramLatencyP99"}, "unit": {"const": "milliseconds"}, "aggregation": {"const": "p99"}, "value": {"minimum": 0}}},
+              {"properties": {"metricId": {"const": "completedOperations"}, "unit": {"const": "operations"}, "aggregation": {"const": "total"}, "value": {"exclusiveMinimum": 0, "type": "integer"}}},
+              {"properties": {"metricId": {"const": "failedOperations"}, "unit": {"const": "operations"}, "aggregation": {"const": "total"}, "value": {"const": 0}}},
+              {"properties": {"metricId": {"const": "timedOutOperations"}, "unit": {"const": "operations"}, "aggregation": {"const": "total"}, "value": {"const": 0}}},
+              {"properties": {"metricId": {"const": "sentDatagrams"}, "unit": {"const": "count"}, "aggregation": {"const": "total"}, "value": {"exclusiveMinimum": 0, "type": "integer"}}},
+              {"properties": {"metricId": {"const": "receivedDatagrams"}, "unit": {"const": "count"}, "aggregation": {"const": "total"}, "value": {"exclusiveMinimum": 0, "type": "integer"}}},
+              {"properties": {"metricId": {"const": "totalTransferredBytes"}, "unit": {"const": "bytes"}, "aggregation": {"const": "total"}, "value": {"exclusiveMinimum": 0, "type": "integer"}}},
+              {"properties": {"metricId": {"const": "effectiveSessions"}, "unit": {"const": "count"}, "aggregation": {"const": "time-weighted-mean"}, "value": {"exclusiveMinimum": 0}}}
+            ]
+          },
+          "allOf": [
+            {"contains": {"properties": {"metricId": {"const": "sessionsPerSecond"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "datagramsPerSecond"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "bytesPerSecond"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "datagramLatencyMean"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "datagramLatencyP50"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "datagramLatencyP75"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "datagramLatencyP90"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "datagramLatencyP95"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "datagramLatencyP99"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "completedOperations"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "failedOperations"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "timedOutOperations"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "sentDatagrams"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "receivedDatagrams"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "totalTransferredBytes"}}}, "minContains": 1, "maxContains": 1},
+            {"contains": {"properties": {"metricId": {"const": "effectiveSessions"}}}, "minContains": 1, "maxContains": 1}
+          ]
+        }
+      }
     },
     "websocketEvidence": {
       "type": "object",

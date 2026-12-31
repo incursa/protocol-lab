@@ -55,8 +55,30 @@ agree. The scenario schema version stays `2.0`.
 
 Historical `2.0.0` snapshots retain their original `webtransport` token and
 check. Keep their pins and evidence separate. Server acceptance of both
-tokens cannot prove which one the client sent. See the
-[diagnostic result contract](../architecture/measurement-model.md#webtransport-diagnostics).
+tokens cannot prove which one the client sent.
+
+### WebTransport diagnostics
+
+The [execution result schema](../../schemas/measurement/v2/protocol-execution-result.schema.json)
+defines completed single-host diagnostics for both echo scenarios.
+The protocol proof records `webtransport-over-h3` as requested and observed
+over `webtransport-over-http3`, with no fallback. The family evidence records
+the actual Extended CONNECT `requestProtocol` as `webtransport-h3`. HTTP status
+200 and ALPN `h3` alone cannot establish that binding.
+
+The [stream example](../../fixtures/public-contracts/measurement/valid/protocol-execution-result-v2-webtransport-stream.json)
+binds the sent and echoed hashes to one 65,536-byte stream. The
+[datagram example](../../fixtures/public-contracts/measurement/valid/protocol-execution-result-v2-webtransport-datagram.json)
+binds the ordered hashes to 32 datagrams of 256 bytes with zero loss.
+These fixtures use synthetic measurements and artifact references.
+They illustrate the declaration format and carry no ranking or publication claim.
+
+Each result pins its scenario and smoke profile. Require every declared check
+exactly once with a passing outcome. Compare metric identities, units and
+aggregations with the [metric catalog](../../fixtures/public-contracts/measurement/valid/protocol-family-metric-catalog-v2.json).
+Retain the unmodified component `result.json` as `component-result.raw.json`
+alongside protocol, validation, summary, payload and output evidence.
+Verify the referenced bytes and operation totals before relying on a result.
 
 ## Scenario Families
 

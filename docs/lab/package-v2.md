@@ -89,6 +89,32 @@ Implementations must reject or report incompatible selections explicitly. They
 must not silently substitute another implementation, test executor, protocol
 lane, suite, scenario, package version, or load profile.
 
+## Classic DNS transport bindings
+
+A literal protocol match still works. In v2 and [v3](package-v3.md) networking
+scenario packs, a diagnostic scenario can instead declare the exact transport
+set below. Its YAML must use schema version `"2.0"`, kind `diagnostic`, family
+`dns` and protocol `dns`.
+
+| `dns.transport` | Provided protocols |
+| --- | --- |
+| `udp` | `dns-udp` |
+| `tcp` | `dns-tcp` |
+| `udp-tcp` | `dns-udp` and `dns-tcp` |
+
+For a suite with protocol `dns` and both purpose and result kind `diagnostic`,
+resolve every member of its nonempty scenario list in the same package.
+Each member must meet the scenario conditions above. Use the exact union of
+their transport sets. Order does not matter. Duplicate, missing or additional
+bindings fail the transport check.
+
+The [classic DNS pack](../../fixtures/public-contracts/packages/classic-dns-pack/protocol-lab-package.json)
+lists its suite first. Its YAML preserves the original diagnostic labels.
+The retry scenario needs both transports. The
+[agreement cases](../../fixtures/public-contracts/packages/classic-dns-protocol-cases.json)
+exercise [the shared rule](../../specs/requirements/SPEC-PL-LAB-PACKAGE-V3.json).
+A match alone cannot establish that a retry occurred.
+
 ## Declarative Fixtures
 
 Neutral examples live under [`fixtures/public-contracts/packages/`](../../fixtures/public-contracts/packages/). They show

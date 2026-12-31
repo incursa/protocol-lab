@@ -38,6 +38,10 @@ the provided protocols against the component's `protocol`, `supportedProtocols`
 or executor `supportedProtocolFamilies` when present. Toolchains still declare
 `dependencies.requiredCapabilities`.
 
+Networking scenario packs follow the same [classic DNS transport
+rule](package-v2.md#classic-dns-transport-bindings) as v2. This rule applies
+only when the provided list lacks a literal protocol match.
+
 ## Read a sorting example
 
 The [scenario pack](../../fixtures/public-contracts/packages/v3-sort-pack/protocol-lab-package.json)

@@ -140,6 +140,25 @@
       ]
     },
     {
+      "id": "REQ-PL-LABPKG3-0006",
+      "schemas": [
+        "schemas/package/v2/package.schema.json",
+        "schemas/package/v3/package.schema.json",
+        "schemas/scenario/v2/scenario.schema.json",
+        "schemas/suite/v1/suite.schema.json"
+      ],
+      "fixtures": [
+        "fixtures/public-contracts/packages/classic-dns-pack/protocol-lab-package.json",
+        "fixtures/public-contracts/packages/classic-dns-protocol-cases.json"
+      ],
+      "architecture": [
+        "specs/architecture/ARC-PL-LAB-PACKAGE-V3.json"
+      ],
+      "verification": [
+        "specs/verification/VER-PL-LAB-PACKAGE-V3-0001.json"
+      ]
+    },
+    {
       "id": "REQ-PL-PUBLIC-0001",
       "schemas": [
         "schemas/adapter/v1/manifest.schema.json",

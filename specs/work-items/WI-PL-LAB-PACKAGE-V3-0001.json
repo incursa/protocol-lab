@@ -16,7 +16,8 @@
     "REQ-PL-LABPKG3-0002",
     "REQ-PL-LABPKG3-0003",
     "REQ-PL-LABPKG3-0004",
-    "REQ-PL-LABPKG3-0005"
+    "REQ-PL-LABPKG3-0005",
+    "REQ-PL-LABPKG3-0006"
   ],
   "design_links": [
     "ARC-PL-LABPKG3"
@@ -30,5 +31,5 @@
     "Distribution services, executable content and runtime compatibility decisions.",
     "Changing scenario, suite, run plan or report contracts."
   ],
-  "verification_plan": "Check both versions, negative fixtures, domain and entry agreement, public boundaries and trace paths."
+  "verification_plan": "Check both versions, negative fixtures, domain and entry agreement, public boundaries and trace paths. Exercise exact classic DNS transport sets and diagnostic suite membership in v2 and v3."
 }

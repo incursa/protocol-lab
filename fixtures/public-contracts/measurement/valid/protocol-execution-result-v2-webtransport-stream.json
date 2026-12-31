@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "protocol-lab.protocol-execution-result.v2",
+  "resultId": "example-webtransport-stream",
+  "runBinding": {
+    "runId": "example-diagnostic",
+    "cellId": "example-webtransport-stream",
+    "repetition": 1,
+    "runPlanSnapshot": {"id": "example-plan", "version": "1.0.0", "sha256": "96faddcfd1c9a9cf18a57d33a197ca1fa600d13b494b7e3ce831dde59bfe8586", "canonicalization": "json-sort-keys-utf8-no-whitespace-v1"},
+    "scenarioSnapshot": {"id": "webtransport.session-bidi-echo", "version": "2.1.0", "sha256": "d45f6ff6ea0d7f6365a3dee3d8cb18c654e46f33694f2b59c053b5ba46fa557b", "canonicalization": "json-sort-keys-utf8-no-whitespace-v1"},
+    "loadProfileSnapshot": {"id": "webtransport-smoke", "version": "2.0.0", "sha256": "b6929213216112abe48ba8f2ec2baf4b752b8e367a09e2f6739a99d1037f49b2", "canonicalization": "json-sort-keys-utf8-no-whitespace-v1"},
+    "packageSnapshots": [
+      {"id": "example.webtransport-stream.executor", "version": "1.0.0", "sha256": "063a4c0fec748aee9355cec02a9d8da3a113856e4e367aa31ed0640c970ca664", "canonicalization": "json-sort-keys-utf8-no-whitespace-v1"},
+      {"id": "example.webtransport-stream.implementation", "version": "1.0.0", "sha256": "edf2bc486e60960630862ea15b517e5851f4df4b0d7e81caf72891969120b13d", "canonicalization": "json-sort-keys-utf8-no-whitespace-v1"},
+      {"id": "example.webtransport-stream.scenarios", "version": "1.0.0", "sha256": "2ff4d2cd061fd107ea77aea891be16ae0095259286b2c67f271334d9efe7e547", "canonicalization": "json-sort-keys-utf8-no-whitespace-v1"}
+    ]
+  },
+  "selectedComponent": {"implementationId": "example.webtransport.target", "testExecutorId": "example.webtransport.executor", "role": "origin-server", "executionMode": "process", "selectionProof": "package-and-capability-resolution"},
+  "endpointProof": {"bindingId": "webtransport-h3-target", "scheme": "https", "authority": "webtransport.plab.test", "host": "webtransport.plab.test", "port": 443, "path": "/webtransport/echo"},
+  "protocolProof": {
+    "requested": "webtransport-over-h3",
+    "observed": "webtransport-over-h3",
+    "binding": "webtransport-over-http3",
+    "protocolStack": ["webtransport", "h3", "quic-v1", "tls1.3", "udp"],
+    "fallbackAllowed": false,
+    "fallbackOccurred": false
+  },
+  "validation": {
+    "overallOutcome": "pass",
+    "allRequiredChecksPassed": true,
+    "checks": [
+      {"checkId": "protocol:webtransport-over-h3", "required": true, "outcome": "pass"},
+      {"checkId": "tls:1.3", "required": true, "outcome": "pass"},
+      {"checkId": "alpn:h3", "required": true, "outcome": "pass"},
+      {"checkId": "no-fallback", "required": true, "outcome": "pass"},
+      {"checkId": "extended-connect", "required": true, "outcome": "pass"},
+      {"checkId": "pseudo-protocol:webtransport-h3", "required": true, "outcome": "pass"},
+      {"checkId": "response-status:200", "required": true, "outcome": "pass"},
+      {"checkId": "session-established", "required": true, "outcome": "pass"},
+      {"checkId": "client-initiated-bidirectional-stream", "required": true, "outcome": "pass"},
+      {"checkId": "stream-count:1", "required": true, "outcome": "pass"},
+      {"checkId": "payload-bytes:65536", "required": true, "outcome": "pass"},
+      {"checkId": "payload-sha256", "required": true, "outcome": "pass"},
+      {"checkId": "ordered-echo", "required": true, "outcome": "pass"},
+      {"checkId": "session-close-code:0", "required": true, "outcome": "pass"},
+      {"checkId": "zero-unexpected-failures", "required": true, "outcome": "pass"},
+      {"checkId": "zero-timeouts", "required": true, "outcome": "pass"}
+    ]
+  },
+  "metrics": [
+    {
+      "metricId": "sessionsPerSecond",
+      "value": 1,
+      "unit": "operations-per-second",
+      "aggregation": "measured-window-rate",
+      "windowStartUtc": "2026-01-01T00:00:00Z",
+      "windowEndUtc": "2026-01-01T00:00:01Z",
+      "source": "test-executor"
+    },
+    {"metricId": "bytesPerSecond", "value": 131072, "unit": "bytes-per-second", "aggregation": "measured-window-rate", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "streamLatencyMean", "value": 1, "unit": "milliseconds", "aggregation": "mean", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "streamLatencyP50", "value": 1, "unit": "milliseconds", "aggregation": "p50", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "streamLatencyP75", "value": 1, "unit": "milliseconds", "aggregation": "p75", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "streamLatencyP90", "value": 1, "unit": "milliseconds", "aggregation": "p90", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "streamLatencyP95", "value": 1, "unit": "milliseconds", "aggregation": "p95", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "streamLatencyP99", "value": 1, "unit": "milliseconds", "aggregation": "p99", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "completedOperations", "value": 1, "unit": "operations", "aggregation": "total", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "failedOperations", "value": 0, "unit": "operations", "aggregation": "total", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "timedOutOperations", "value": 0, "unit": "operations", "aggregation": "total", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "totalTransferredBytes", "value": 131072, "unit": "bytes", "aggregation": "total", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "effectiveStreams", "value": 1, "unit": "count", "aggregation": "time-weighted-mean", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "effectiveSessions", "value": 1, "unit": "count", "aggregation": "time-weighted-mean", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"}
+  ],
+  "artifacts": [
+    {"path": "validation.json", "mediaType": "application/json", "sha256": "1c24d6d476d32999ae2335b162bc5c0287963ff2eedaabb7725215084518f815"},
+    {"path": "protocol-proof.json", "mediaType": "application/json", "sha256": "c1fbc11dd0451dcee806b7042a387437b4393105f6d8b21cb2677fd0995e5187"},
+    {"path": "webtransport-summary.json", "mediaType": "application/json", "sha256": "44c9aeadb91ddec24237c1836c25bc15fc9c77d7e616cc3da0cb30ce76f339b2"},
+    {"path": "payload-hash.json", "mediaType": "application/json", "sha256": "ab907b05b0aaaec65841940cee0ea7443249d69f0eff9550c52aba051a82c09d"},
+    {"path": "component-result.raw.json", "mediaType": "application/json", "sha256": "1f7551512ea7abcf113957c2889e9fe10ab38ab15272048a5328525b03fb406b"},
+    {"path": "load.stdout.log", "mediaType": "text/plain", "sha256": "219b5584d1c640ff24da6ff9cb7a8da3d78dddbe22ed9deef128e1cd6014558e"},
+    {"path": "load.stderr.log", "mediaType": "text/plain", "sha256": "a0d88f86f1a1fea352940b13c840b2b441350cd2ab3e6a2b2bc84d68993fb2bb"}
+  ],
+  "familyEvidence": {
+    "family": "webtransport",
+    "binding": "http3-extended-connect",
+    "protocolVersion": "draft-ietf-webtrans-http3",
+    "requestProtocol": "webtransport-h3",
+    "alpn": "h3",
+    "tlsVersion": "tls1.3",
+    "handshakeStatus": 200,
+    "datagramsEnabled": true,
+    "sessionEstablished": true,
+    "sessionCount": 1,
+    "sessionCloseCode": 0,
+    "cleanCompletion": true,
+    "completedOperations": 1,
+    "failedOperations": 0,
+    "timedOutOperations": 0,
+    "evidenceScope": "diagnostic-single-host",
+    "rankable": false,
+    "dataPath": "client-initiated-bidirectional-stream",
+    "streamDirection": "client-initiated-bidirectional",
+    "bidirectionalStreamCount": 1,
+    "payloadBytes": 65536,
+    "payloadSha256": "4b640d85ab3ba30fd02c9fc9db4a8928f416322ad27022ea58a65aaee68a4df2",
+    "echoedBytes": 65536,
+    "echoedSha256": "4b640d85ab3ba30fd02c9fc9db4a8928f416322ad27022ea58a65aaee68a4df2"
+  },
+  "outcome": "completed"
+}

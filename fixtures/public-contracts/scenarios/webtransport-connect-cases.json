@@ -1,0 +1,16 @@
+{
+  "cases": [
+    { "version": "2.0.0", "token": "webtransport", "checks": ["webtransport"], "valid": true },
+    { "version": "2.0.0", "token": "webtransport-h3", "checks": ["webtransport-h3"], "valid": false },
+    { "version": "2.0.0", "token": "webtransport", "checks": ["webtransport-h3"], "valid": false },
+    { "version": "2.1.0", "token": "webtransport-h3", "checks": ["webtransport-h3"], "valid": true },
+    { "version": "2.1.0", "token": "webtransport", "checks": ["webtransport"], "valid": false },
+    { "version": "2.1.0", "token": "webtransport", "checks": ["webtransport-h3"], "valid": false },
+    { "version": "2.1.0", "token": "webtransport-h3", "checks": ["webtransport"], "valid": false },
+    { "version": "2.1.0", "token": "webtransport-h3", "checks": [], "valid": false },
+    { "version": "2.1.0", "token": "webtransport-h3", "checks": ["webtransport-h3", "webtransport"], "valid": false },
+    { "version": "2.1.0", "token": "webtransport-h3", "checks": ["webtransport-h3", "webtransport-h3"], "valid": false },
+    { "version": "2.1.0", "token": "webtransport-over-h3", "checks": ["webtransport-over-h3"], "valid": false },
+    { "version": "2.1.0", "token": "websocket", "checks": ["websocket"], "valid": false }
+  ]
+}

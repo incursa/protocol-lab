@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "protocol-lab.protocol-execution-result.v2",
+  "resultId": "example-webtransport-datagram",
+  "runBinding": {
+    "runId": "example-diagnostic",
+    "cellId": "example-webtransport-datagram",
+    "repetition": 1,
+    "runPlanSnapshot": {"id": "example-plan", "version": "1.0.0", "sha256": "96faddcfd1c9a9cf18a57d33a197ca1fa600d13b494b7e3ce831dde59bfe8586", "canonicalization": "json-sort-keys-utf8-no-whitespace-v1"},
+    "scenarioSnapshot": {"id": "webtransport.session-datagram-echo", "version": "2.1.0", "sha256": "fe2c43ed6714f5ab89e4392ef7a002ef7f77e30f556866d17eff2fef2f66980f", "canonicalization": "json-sort-keys-utf8-no-whitespace-v1"},
+    "loadProfileSnapshot": {"id": "webtransport-datagram-smoke", "version": "2.0.0", "sha256": "73b8a1ff382d19082169655894f6b8e818cefb58ab3aea467e65b3ad0ae7d441", "canonicalization": "json-sort-keys-utf8-no-whitespace-v1"},
+    "packageSnapshots": [
+      {"id": "example.webtransport-datagram.executor", "version": "1.0.0", "sha256": "792ad486af56fb4bb835bb75982fc6f7721fb5526902ca516c68900621a3e0f0", "canonicalization": "json-sort-keys-utf8-no-whitespace-v1"},
+      {"id": "example.webtransport-datagram.implementation", "version": "1.0.0", "sha256": "5e1882b3cc4e4696bdf4b0113dbcc7dff0a71daa52dc796e2b655d213ebad325", "canonicalization": "json-sort-keys-utf8-no-whitespace-v1"},
+      {"id": "example.webtransport-datagram.scenarios", "version": "1.0.0", "sha256": "9a5b89d2b1c9d78fb1d667e63167f97a24caf04abe090f3d6108e729e347fe3a", "canonicalization": "json-sort-keys-utf8-no-whitespace-v1"}
+    ]
+  },
+  "selectedComponent": {"implementationId": "example.webtransport.target", "testExecutorId": "example.webtransport.executor", "role": "origin-server", "executionMode": "process", "selectionProof": "package-and-capability-resolution"},
+  "endpointProof": {"bindingId": "webtransport-h3-target", "scheme": "https", "authority": "webtransport.plab.test", "host": "webtransport.plab.test", "port": 443, "path": "/webtransport/echo"},
+  "protocolProof": {
+    "requested": "webtransport-over-h3",
+    "observed": "webtransport-over-h3",
+    "binding": "webtransport-over-http3",
+    "protocolStack": ["webtransport", "h3", "quic-v1", "tls1.3", "udp"],
+    "fallbackAllowed": false,
+    "fallbackOccurred": false
+  },
+  "validation": {
+    "overallOutcome": "pass",
+    "allRequiredChecksPassed": true,
+    "checks": [
+      {"checkId": "protocol:webtransport-over-h3", "required": true, "outcome": "pass"},
+      {"checkId": "tls:1.3", "required": true, "outcome": "pass"},
+      {"checkId": "alpn:h3", "required": true, "outcome": "pass"},
+      {"checkId": "no-fallback", "required": true, "outcome": "pass"},
+      {"checkId": "extended-connect", "required": true, "outcome": "pass"},
+      {"checkId": "pseudo-protocol:webtransport-h3", "required": true, "outcome": "pass"},
+      {"checkId": "response-status:200", "required": true, "outcome": "pass"},
+      {"checkId": "session-established", "required": true, "outcome": "pass"},
+      {"checkId": "webtransport-datagrams-negotiated", "required": true, "outcome": "pass"},
+      {"checkId": "datagram-count:32", "required": true, "outcome": "pass"},
+      {"checkId": "datagram-bytes:256", "required": true, "outcome": "pass"},
+      {"checkId": "datagram-payload-set-sha256", "required": true, "outcome": "pass"},
+      {"checkId": "ordered-datagram-echo", "required": true, "outcome": "pass"},
+      {"checkId": "session-close-code:0", "required": true, "outcome": "pass"},
+      {"checkId": "zero-lost-datagrams", "required": true, "outcome": "pass"},
+      {"checkId": "zero-unexpected-failures", "required": true, "outcome": "pass"},
+      {"checkId": "zero-timeouts", "required": true, "outcome": "pass"}
+    ]
+  },
+  "metrics": [
+    {
+      "metricId": "sessionsPerSecond",
+      "value": 1,
+      "unit": "operations-per-second",
+      "aggregation": "measured-window-rate",
+      "windowStartUtc": "2026-01-01T00:00:00Z",
+      "windowEndUtc": "2026-01-01T00:00:01Z",
+      "source": "test-executor"
+    },
+    {
+      "metricId": "datagramsPerSecond",
+      "value": 32,
+      "unit": "datagrams-per-second",
+      "aggregation": "measured-window-rate",
+      "windowStartUtc": "2026-01-01T00:00:00Z",
+      "windowEndUtc": "2026-01-01T00:00:01Z",
+      "source": "test-executor"
+    },
+    {"metricId": "bytesPerSecond", "value": 16384, "unit": "bytes-per-second", "aggregation": "measured-window-rate", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "datagramLatencyMean", "value": 1, "unit": "milliseconds", "aggregation": "mean", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "datagramLatencyP50", "value": 1, "unit": "milliseconds", "aggregation": "p50", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "datagramLatencyP75", "value": 1, "unit": "milliseconds", "aggregation": "p75", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "datagramLatencyP90", "value": 1, "unit": "milliseconds", "aggregation": "p90", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "datagramLatencyP95", "value": 1, "unit": "milliseconds", "aggregation": "p95", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "datagramLatencyP99", "value": 1, "unit": "milliseconds", "aggregation": "p99", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "completedOperations", "value": 1, "unit": "operations", "aggregation": "total", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "failedOperations", "value": 0, "unit": "operations", "aggregation": "total", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "timedOutOperations", "value": 0, "unit": "operations", "aggregation": "total", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "sentDatagrams", "value": 32, "unit": "count", "aggregation": "total", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "receivedDatagrams", "value": 32, "unit": "count", "aggregation": "total", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "totalTransferredBytes", "value": 16384, "unit": "bytes", "aggregation": "total", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"},
+    {"metricId": "effectiveSessions", "value": 1, "unit": "count", "aggregation": "time-weighted-mean", "windowStartUtc": "2026-01-01T00:00:00Z", "windowEndUtc": "2026-01-01T00:00:01Z", "source": "test-executor"}
+  ],
+  "artifacts": [
+    {"path": "validation.json", "mediaType": "application/json", "sha256": "a649ccf3d58acf247d1bfa1e32a9d35ff0657f3ad33ca0afdae4cd21a1eb0e74"},
+    {"path": "protocol-proof.json", "mediaType": "application/json", "sha256": "d6a9068e9ae29ce9178245ea5c2db290287086b335d267606b91e5125d35a1df"},
+    {"path": "webtransport-summary.json", "mediaType": "application/json", "sha256": "d0dbca1119930e0cf1df95ee9b62f23965d56569ff27177a89bea78032e0097d"},
+    {"path": "payload-hash.json", "mediaType": "application/json", "sha256": "f41f967c3c3c6e34edcab63d654dfefc38b907bd459c00265a623963f8ef1ee3"},
+    {"path": "component-result.raw.json", "mediaType": "application/json", "sha256": "ed528691a8969656a852e2eb094746fe0cc3a4e2760c6401fd84b565adcde4fa"},
+    {"path": "load.stdout.log", "mediaType": "text/plain", "sha256": "96e0d74b18ed4c45bac639f019a23cb5571ebce4aca0a09ff0d7f280ab1dc6f6"},
+    {"path": "load.stderr.log", "mediaType": "text/plain", "sha256": "57972e4eed5d2c7c50ce62b07564de4bc552a636bbb2255e04730ec3ef103880"}
+  ],
+  "familyEvidence": {
+    "family": "webtransport",
+    "binding": "http3-extended-connect",
+    "protocolVersion": "draft-ietf-webtrans-http3",
+    "requestProtocol": "webtransport-h3",
+    "alpn": "h3",
+    "tlsVersion": "tls1.3",
+    "handshakeStatus": 200,
+    "datagramsEnabled": true,
+    "sessionEstablished": true,
+    "sessionCount": 1,
+    "sessionCloseCode": 0,
+    "cleanCompletion": true,
+    "completedOperations": 1,
+    "failedOperations": 0,
+    "timedOutOperations": 0,
+    "evidenceScope": "diagnostic-single-host",
+    "rankable": false,
+    "dataPath": "webtransport-datagram",
+    "datagramCount": 32,
+    "payloadBytesPerDatagram": 256,
+    "payloadGenerator": "datagram-index-plus-octet-mod-251",
+    "payloadSetSha256": "2e975a37b4bff0a8022c0f89ab19e9a8e2599300e557e9b8ce3eff364cd33e8b",
+    "echoedDatagramCount": 32,
+    "echoedPayloadSetSha256": "2e975a37b4bff0a8022c0f89ab19e9a8e2599300e557e9b8ce3eff364cd33e8b",
+    "orderedDatagramEcho": true,
+    "lostDatagrams": 0
+  },
+  "outcome": "completed"
+}

@@ -1,0 +1,4 @@
+executorIdentity:
+  id: fixture.echo
+  version: '1'
+supportedProtocolFamilies: [h3]

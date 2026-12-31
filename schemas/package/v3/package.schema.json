@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.incursa.com/protocol-lab/package/v3/package.schema.json",
+  "title": "ProtocolLab Component Package v3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "domain",
+    "packageId",
+    "packageVersion",
+    "kind",
+    "entryManifests"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "protocol-lab-package-v3"
+    },
+    "domain": {
+      "$ref": "#/$defs/token",
+      "not": { "pattern": "[^A-Za-z0-9_.:-]" },
+      "description": "Case-sensitive experiment domain shared by the component entries."
+    },
+    "packageId": {
+      "$ref": "#/$defs/token",
+      "description": "Stable public package identity. This value is a contract key and is not proof of publisher, namespace, trademark, or package-index ownership."
+    },
+    "packageVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["implementation", "test-executor", "scenario-pack", "toolchain"]
+    },
+    "displayName": {
+      "type": "string"
+    },
+    "entryManifests": {
+      "$ref": "#/$defs/pathArray",
+      "uniqueItems": true
+    },
+    "providedImplementations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/providedImplementation" }
+    },
+    "providedTestExecutors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/providedTestExecutor" }
+    },
+    "providedScenarios": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/providedScenario" }
+    },
+    "providedSuites": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/providedSuite" }
+    },
+    "providedSpecificationCoverage": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/providedSpecificationCoverage" }
+    },
+    "dependencies": {
+      "$ref": "#/$defs/dependencies"
+    }
+  },
+  "oneOf": [
+    {
+      "required": ["kind", "providedImplementations"],
+      "properties": {
+        "kind": { "const": "implementation" },
+        "entryManifests": {
+          "minItems": 1,
+          "items": { "pattern": "^implementations/" }
+        },
+        "providedTestExecutors": false,
+        "providedScenarios": false,
+        "providedSuites": false,
+        "providedSpecificationCoverage": false
+      }
+    },
+    {
+      "required": ["kind", "providedTestExecutors"],
+      "properties": {
+        "kind": { "const": "test-executor" },
+        "entryManifests": {
+          "minItems": 1,
+          "items": { "pattern": "^test-executors/" }
+        },
+        "providedImplementations": false,
+        "providedScenarios": false,
+        "providedSuites": false,
+        "providedSpecificationCoverage": false
+      }
+    },
+    {
+      "required": ["kind"],
+      "properties": {
+        "kind": { "const": "scenario-pack" },
+        "entryManifests": {
+          "minItems": 1,
+          "items": { "pattern": "^(scenarios|suites|specifications)/" }
+        },
+        "providedImplementations": false,
+        "providedTestExecutors": false
+      },
+      "anyOf": [
+        { "required": ["providedScenarios"], "properties": { "providedScenarios": { "minItems": 1 } } },
+        { "required": ["providedSuites"], "properties": { "providedSuites": { "minItems": 1 } } }
+      ]
+    },
+    {
+      "required": ["kind", "dependencies"],
+      "properties": {
+        "kind": { "const": "toolchain" },
+        "providedImplementations": false,
+        "providedTestExecutors": false,
+        "providedScenarios": false,
+        "providedSuites": false,
+        "providedSpecificationCoverage": false
+      }
+    }
+  ],
+  "if": {
+    "properties": { "domain": { "const": "networking" } },
+    "required": ["domain"]
+  },
+  "then": {
+    "properties": {
+      "providedImplementations": { "items": { "$ref": "#/$defs/networkProvider" } },
+      "providedTestExecutors": { "items": { "$ref": "#/$defs/networkProvider" } },
+      "providedScenarios": { "items": { "$ref": "#/$defs/networkProvider" } },
+      "providedSuites": { "items": { "$ref": "#/$defs/networkProvider" } }
+    }
+  },
+  "$defs": {
+    "networkProvider": {
+      "type": "object",
+      "required": ["protocols"],
+      "properties": { "protocols": { "minItems": 1 } }
+    },
+    "token": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "stringArray": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "pathArray": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/packageRelativePath" }
+    },
+    "packageRelativePath": {
+      "type": "string",
+      "minLength": 1,
+      "not": {
+        "anyOf": [
+          { "pattern": "[\\\\:]" },
+          { "pattern": "^/" },
+          { "pattern": "(^|[\\\\/])\\.\\.($|[\\\\/])" }
+        ]
+      }
+    },
+    "capabilityRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "$ref": "#/$defs/token" },
+        "value": { "type": "string" }
+      }
+    },
+    "providedImplementation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["implementationId", "scenarios"],
+      "properties": {
+        "implementationId": { "$ref": "#/$defs/token" },
+        "displayName": { "type": "string" },
+        "protocols": { "$ref": "#/$defs/stringArray" },
+        "scenarios": { "$ref": "#/$defs/stringArray", "minItems": 1 }
+      }
+    },
+    "providedTestExecutor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["testExecutorId", "scenarios"],
+      "properties": {
+        "testExecutorId": { "$ref": "#/$defs/token" },
+        "displayName": { "type": "string" },
+        "protocols": { "$ref": "#/$defs/stringArray" },
+        "scenarios": { "$ref": "#/$defs/stringArray", "minItems": 1 },
+        "tests": { "$ref": "#/$defs/stringArray" },
+        "checkIds": { "$ref": "#/$defs/stringArray" },
+        "requiredCapabilities": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/capabilityRequirement" }
+        }
+      }
+    },
+    "providedScenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scenarioId"],
+      "properties": {
+        "scenarioId": { "$ref": "#/$defs/token" },
+        "displayName": { "type": "string" },
+        "protocols": { "$ref": "#/$defs/stringArray" }
+      }
+    },
+    "providedSuite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["suiteId"],
+      "properties": {
+        "suiteId": { "$ref": "#/$defs/token" },
+        "displayName": { "type": "string" },
+        "purpose": {
+          "type": "string",
+          "enum": ["conformance", "conformance-triage", "regression", "benchmark", "diagnostic", "soak", "smoke"]
+        },
+        "resultKind": {
+          "type": "string",
+          "enum": ["conformance", "regression", "benchmark", "diagnostic", "soak", "validation"]
+        },
+        "protocols": { "$ref": "#/$defs/stringArray" },
+        "testExecutors": { "$ref": "#/$defs/stringArray" }
+      }
+    },
+    "providedSpecificationCoverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["catalogId", "catalogVersion", "catalogPath", "mappingPaths"],
+      "properties": {
+        "catalogId": { "$ref": "#/$defs/token" },
+        "catalogVersion": { "type": "string", "minLength": 1 },
+        "catalogPath": { "$ref": "#/$defs/specificationPath" },
+        "mappingPaths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/specificationPath" }
+        },
+        "profilePaths": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/specificationPath" }
+        }
+      }
+    },
+    "specificationPath": {
+      "allOf": [
+        { "$ref": "#/$defs/packageRelativePath" },
+        { "pattern": "^specifications/" }
+      ]
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requiredCapabilities"],
+      "properties": {
+        "requiredCapabilities": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/capabilityRequirement" }
+        }
+      }
+    }
+  }
+}

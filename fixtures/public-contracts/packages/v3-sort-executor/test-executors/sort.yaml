@@ -1,0 +1,7 @@
+id: sorting.executor
+version: '1'
+domain: algorithms.sorting
+capabilities: [sort.integers]
+unsupportedTests:
+  - testId: sorting.large
+    reason: Input exceeds the fixture limit.

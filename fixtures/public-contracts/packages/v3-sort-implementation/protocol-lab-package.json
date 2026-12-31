@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "protocol-lab-package-v3",
+  "domain": "algorithms.sorting",
+  "packageId": "fixture.v3-sort-implementation",
+  "packageVersion": "1.0.0",
+  "kind": "implementation",
+  "entryManifests": [
+    "implementations/sort.yaml"
+  ],
+  "providedImplementations": [
+    {
+      "implementationId": "sorting.integers",
+      "protocols": [],
+      "scenarios": [
+        "sorting.order"
+      ]
+    }
+  ]
+}

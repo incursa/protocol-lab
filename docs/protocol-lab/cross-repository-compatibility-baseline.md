@@ -22,6 +22,7 @@ of accepted and rejected declarations.
 | Surface | What to compare |
 | --- | --- |
 | [Package v2](../lab/package-v2.md) | Check the package identity, version, kind, and provided entries against the manifest schema and package contents. |
+| [Package v3](../lab/package-v3.md) | Match the root domain and component declarations. Keep native package pins separate from envelope digests. |
 | [Adapter](../../schemas/adapter/) and [test executor](../../schemas/test-executor/) | Compare declared capabilities and telemetry with the matching contract version. Check prepare requests against their scenario and test documents. |
 | [Scenarios](../../scenarios/), [suites](../../suites/), and [load profiles](../../load-profiles/) | Resolve each selected identifier and compare protocol bindings and versions. Similar names alone do not establish compatibility. |
 | [Run plans](../../schemas/run-plan/) | Resolve selections against the pinned packages. For plans with snapshots, check the selected documents and their digests. |

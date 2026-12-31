@@ -1,0 +1,34 @@
+{
+  "$schema": "https://github.com/incursa/spec-trace/raw/refs/heads/main/model/model.schema.json",
+  "artifact_id": "ARC-PL-LABPKG3",
+  "artifact_type": "architecture",
+  "title": "Experiment domains in component packages",
+  "domain": "protocol-lab",
+  "status": "draft",
+  "owner": "protocol-lab-maintainers",
+  "related_artifacts": [
+    "SPEC-PL-LABPKG3",
+    "WI-PL-LABPKG3-0001",
+    "VER-PL-LABPKG3-0001"
+  ],
+  "purpose": "Keep the manifest self-describing across transports and preserve v2 pins.",
+  "satisfies": [
+    "REQ-PL-LABPKG3-0001",
+    "REQ-PL-LABPKG3-0002",
+    "REQ-PL-LABPKG3-0003",
+    "REQ-PL-LABPKG3-0004",
+    "REQ-PL-LABPKG3-0005"
+  ],
+  "design_summary": "Use schemaVersion to select a closed schema. Domain belongs to the entire package. Check provider shape and networking constraints in the root schema, then compare component YAML identities, domains and protocol declarations against that inventory.",
+  "key_components": [
+    "schemas/package/v3/package.schema.json",
+    "docs/lab/package-v3.md",
+    "fixtures/public-contracts/packages/"
+  ],
+  "data_and_state_considerations": "A v2 package resolves to networking without rewriting its manifest. A domain filter narrows the set of providers for a package or definition. It does not partition identity or prove compatibility.",
+  "edge_cases_and_constraints": [
+    "A case change selects a different domain. Only networking has an implicit YAML domain.",
+    "Specification snapshots and toolchain entries are outside the component YAML comparison.",
+    "An optional transport envelope has its own digest. Native pins always reference the original payload."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "protocol-lab-package-v3",
+  "domain": "algorithms.sorting",
+  "packageId": "fixture.v3-sort-executor",
+  "packageVersion": "1.0.0",
+  "kind": "test-executor",
+  "entryManifests": [
+    "test-executors/sort.yaml"
+  ],
+  "providedTestExecutors": [
+    {
+      "testExecutorId": "sorting.executor",
+      "scenarios": [
+        "sorting.order"
+      ],
+      "tests": [
+        "sorting.order"
+      ],
+      "requiredCapabilities": [
+        {
+          "name": "fixture.data",
+          "value": "integers"
+        }
+      ]
+    }
+  ]
+}

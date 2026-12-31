@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 
 # These are contract identifiers and asset names, never repository exceptions.
 $publicTerms = @(
-    'maintainers', 'package\.json', 'package-v2', 'run-plan-v[12]', 'runner', 'ping', 'tls'
+    'maintainers', 'package\.json', 'package-v[23]', 'v[23]', 'run-plan-v[12]', 'runner', 'ping', 'tls'
     'http[123]-core-scenarios', 'quic-transport-scenarios'
     'reference-(?:http[123]|quic)-test-executor(?:\.yaml)?'
     'reference-(?:http[123]|quic-transport)-implementation', 'reference-quic-transport(?:\.yaml)?'
@@ -56,6 +56,7 @@ $unknown = 'protocol-lab-' + 'example'
 $rejected = @(
     $unknown, "https://github.com/incursa/$unknown.git", "incursa/$unknown"
     ('protocol-lab-components' + '-example'), ('incursa/' + 'protocol-lab-tls')
+    ('incursa/' + 'protocol-lab-package-v3'), ('incursa/' + 'protocol-lab-v3')
     ('/home' + '/example'), ('/Users' + '/example'), ('/cu' + 'rsor/example')
     ('C:\' + 'Users\example'), ('C:\\' + 'Users\\example')
     ('https://app.clickup' + '.com/t/example'), ('CU-' + '123'), ('86' + 'abcdefg')
@@ -68,7 +69,7 @@ foreach ($example in $rejected) {
 }
 $accepted = @(
     'incursa/protocol-lab', 'https://github.com/incursa/protocol-lab-components.git'
-    'protocol-lab-package.json', 'protocol-lab-run-plan-v2'
+    'protocol-lab-package.json', 'protocol-lab-package-v3', 'protocol-lab-v2', 'protocol-lab-v3', 'protocol-lab-run-plan-v2'
     '192.0.2.1', '198.51.100.1', '203.0.113.1', '127.0.0.1', '0.0.0.0'
     '172.15.0.1', '172.32.0.1', '100.63.0.1', '100.128.0.1'
     'v10.1.2.3', 'version 10.0.0.1', '"packageVersion": "10.1.2.3"', '10.0.405'

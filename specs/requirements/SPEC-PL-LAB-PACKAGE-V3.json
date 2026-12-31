@@ -1,0 +1,100 @@
+{
+  "$schema": "https://github.com/incursa/spec-trace/raw/refs/heads/main/model/model.schema.json",
+  "artifact_id": "SPEC-PL-LABPKG3",
+  "artifact_type": "specification",
+  "title": "ProtocolLab Component Package v3",
+  "domain": "protocol-lab",
+  "status": "draft",
+  "owner": "protocol-lab-maintainers",
+  "related_artifacts": [
+    "ARC-PL-LABPKG3",
+    "WI-PL-LABPKG3-0001",
+    "VER-PL-LABPKG3-0001",
+    "SPEC-PL-LABPKG2"
+  ],
+  "capability": "lab-package-v3",
+  "purpose": "Classify component packages by experiment domain while preserving networking package identity and pins.",
+  "scope": "Native package manifests, provided entries and selection semantics. Transport profiles, repository APIs and runtime behavior are outside this contract.",
+  "requirements": [
+    {
+      "id": "REQ-PL-LABPKG3-0001",
+      "title": "Manifest version and domain",
+      "statement": "A v3 package MUST contain a root protocol-lab-package.json with schemaVersion protocol-lab-package-v3 and one case-sensitive domain. A domain MUST start with an ASCII letter or digit and contain only ASCII letters, digits, dots, underscores, colons and hyphens. Consumers MUST reject unknown schema versions and MUST treat an unchanged v2 package as networking.",
+      "trace": {
+        "satisfied_by": [
+          "ARC-PL-LABPKG3"
+        ],
+        "implemented_by": [
+          "WI-PL-LABPKG3-0001"
+        ],
+        "verified_by": [
+          "VER-PL-LABPKG3-0001"
+        ]
+      }
+    },
+    {
+      "id": "REQ-PL-LABPKG3-0002",
+      "title": "Component inventory",
+      "statement": "The v3 manifest MUST retain v2 package identity, version, kind, dependency, relative path, namespace admission and specification coverage rules. It MUST declare only providers appropriate to its kind. Implementations and test executors MUST list at least one scenario each. A toolchain MUST declare dependencies.requiredCapabilities.",
+      "trace": {
+        "satisfied_by": [
+          "ARC-PL-LABPKG3"
+        ],
+        "implemented_by": [
+          "WI-PL-LABPKG3-0001"
+        ],
+        "verified_by": [
+          "VER-PL-LABPKG3-0001"
+        ]
+      }
+    },
+    {
+      "id": "REQ-PL-LABPKG3-0003",
+      "title": "Entry agreement",
+      "statement": "Each provided implementation, test executor, scenario and suite MUST match exactly one listed component YAML entry of the same type and ID and vice versa. Test executors MUST use either id or executorIdentity.id, never both. Suite entries MUST list scenario IDs. The top-level entry domain MUST match the root exactly and MAY be omitted only for networking.",
+      "trace": {
+        "satisfied_by": [
+          "ARC-PL-LABPKG3"
+        ],
+        "implemented_by": [
+          "WI-PL-LABPKG3-0001"
+        ],
+        "verified_by": [
+          "VER-PL-LABPKG3-0001"
+        ]
+      }
+    },
+    {
+      "id": "REQ-PL-LABPKG3-0004",
+      "title": "Protocol declarations",
+      "statement": "Every provided implementation, test executor, scenario and suite in networking MUST declare nonempty protocols. Other domains MAY omit protocols or use an empty list when the component declares no protocol. A component protocol MUST occur in the provided list. When supportedProtocols or the executor supportedProtocolFamilies declares support, the provided list MUST be nonempty and limited to that support.",
+      "trace": {
+        "satisfied_by": [
+          "ARC-PL-LABPKG3"
+        ],
+        "implemented_by": [
+          "WI-PL-LABPKG3-0001"
+        ],
+        "verified_by": [
+          "VER-PL-LABPKG3-0001"
+        ]
+      }
+    },
+    {
+      "id": "REQ-PL-LABPKG3-0005",
+      "title": "Discovery and selection",
+      "statement": "Domain MUST filter declarations without changing package or definition identity. Consumers MUST preserve the native package bytes and digest across transport wrappers and MUST NOT substitute components across domains. Selection MUST respect protocol bindings, required capabilities and explicit exclusions. Missing support remains unknown.",
+      "trace": {
+        "satisfied_by": [
+          "ARC-PL-LABPKG3"
+        ],
+        "implemented_by": [
+          "WI-PL-LABPKG3-0001"
+        ],
+        "verified_by": [
+          "VER-PL-LABPKG3-0001"
+        ]
+      }
+    }
+  ]
+}

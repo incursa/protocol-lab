@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "protocol-lab-package-v3",
+  "domain": "algorithms.sorting",
+  "packageId": "fixture.v3-missing-dependencies",
+  "packageVersion": "1.0.0",
+  "kind": "toolchain",
+  "entryManifests": []
+}

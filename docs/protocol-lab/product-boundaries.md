@@ -69,6 +69,7 @@ Implementation repositories may provide:
 - adapters and implementation packages
 - test executors
 - package materialization and worker orchestration
+- optional package transport envelopes and catalog query interfaces
 - package index admission, namespace reservation, and publisher verification
 - hosted controller APIs and operational dashboards
 - retained artifacts and attested provenance
@@ -107,7 +108,7 @@ format, or storage implementation.
 
 - [README](../../README.md)
 - [Cross-Repository Compatibility Baseline](cross-repository-compatibility-baseline.md)
-- [Package v2](../lab/package-v2.md)
+- [Package v2](../lab/package-v2.md) and [Package v3](../lab/package-v3.md)
 - [Run Plan v1](../lab/run-plan-v1.md)
 - [Test Case And Run Plan Model](../architecture/test-case-run-plan-model.md)
 - [Measurement Model](../architecture/measurement-model.md)

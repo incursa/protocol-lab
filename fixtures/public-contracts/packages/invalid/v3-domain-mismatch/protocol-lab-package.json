@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "protocol-lab-package-v3",
+  "domain": "algorithms.sorting",
+  "packageId": "fixture.v3-domain-mismatch",
+  "packageVersion": "1.0.0",
+  "kind": "scenario-pack",
+  "entryManifests": [
+    "scenarios/order.yaml"
+  ],
+  "providedScenarios": [
+    {
+      "scenarioId": "sorting.order"
+    }
+  ]
+}
